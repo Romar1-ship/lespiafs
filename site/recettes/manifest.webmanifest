@@ -4,8 +4,8 @@
   "start_url": "/recettes/",
   "scope": "/recettes/",
   "display": "standalone",
-  "background_color": "#FAFAF7",
-  "theme_color": "#2F6B4F",
+  "background_color": "#FBF8F6",
+  "theme_color": "#A8323E",
   "lang": "fr",
   "icons": [
     { "src": "/recettes/icon-192.png", "sizes": "192x192", "type": "image/png" },

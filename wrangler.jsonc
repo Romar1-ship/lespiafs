@@ -10,7 +10,7 @@
 		"directory": "./site",
 		"binding": "ASSETS",
 		"not_found_handling": "404-page",
-		"run_worker_first": ["/board", "/board/*"]
+		"run_worker_first": ["/board", "/board/*", "/recettes/api/*"]
 	},
 	// Le board : application Cloudflare Access « Board Les Piafs » sur lespiafsdescollines.com/board et www (code par e-mail),
 	// créée le 28/10/2026. ClickUp : liste Roadmap Les Piafs, tâches « 🌿 Feuille de route », « 📝 Le carnet », « 🌐 Plateformes ».
@@ -34,5 +34,7 @@
 		{ "pattern": "lespiafsdescollines.com", "custom_domain": true },
 		{ "pattern": "www.lespiafsdescollines.com", "custom_domain": true }
 	],
+	// Carnet « Les recettes de Serge » : notes, commentaires et recettes retirées (worker/recettes.js), créé le 29/11/2026.
+	"kv_namespaces": [{ "binding": "RECETTES", "id": "7b8f88981aad4dc0a76c1734d4a1c14e" }],
 	"observability": { "enabled": true }
 }
