@@ -1,6 +1,9 @@
-// API du carnet « Les recettes de Serge » (/recettes/api/). Stocke, par recette, la note (0 à 3 étoiles),
-// un commentaire et l'état « retirée » (une recette retirée se remet d'un geste : rien n'est effacé).
-// Tout tient dans une seule clé du KV RECETTES, « avis » : { "<id>": { note, commentaire, retiree, maj } }.
+// API du carnet « Les recettes de Serge » (/recettes/api/).
+// 1. Avis : par recette, la note (0 à 3 étoiles), un commentaire et l'état « retirée » (une recette retirée se remet
+//    d'un geste : rien n'est effacé). Une seule clé du KV RECETTES, « avis » : { "<id>": { note, commentaire, retiree, maj } }.
+// 2. Ajout : Serge envoie 1 à 4 photos d'une recette. Elles partent en pièces jointes sur la ligne ClickUp CU_RECETTES
+//    (Priority Manager de Géraldine) avec un commentaire « [Carnet] », et l'envoi s'inscrit dans la clé « attente ».
+//    Sparkl traite ensuite l'envoi dans Claude Code et le retire de « attente » : aucune API payante.
 
 const ENTETES = {
   "content-type": "application/json; charset=utf-8",
@@ -8,21 +11,60 @@ const ENTETES = {
   "x-robots-tag": "noindex, nofollow",
 };
 const rep = (corps, status = 200) => new Response(JSON.stringify(corps), { status, headers: ENTETES });
+const MAX_PHOTOS = 4, MAX_OCTETS = 10 * 1024 * 1024;
 
-async function lire(env) {
-  return (await env.RECETTES.get("avis", "json")) || {};
+async function lire(env, cle, defaut) {
+  return (await env.RECETTES.get(cle, "json")) || defaut;
+}
+
+async function ajout(request, env) {
+  if (!env.CLICKUP_API_TOKEN || !env.CU_RECETTES) return rep({ erreur: "ClickUp non branché" }, 503);
+  let form;
+  try { form = await request.formData(); } catch { return rep({ erreur: "envoi illisible" }, 400); }
+  const photos = form.getAll("photo").filter(f => f && typeof f === "object" && String(f.type).startsWith("image/"));
+  if (!photos.length) return rep({ erreur: "aucune photo" }, 400);
+  if (photos.length > MAX_PHOTOS) return rep({ erreur: `${MAX_PHOTOS} photos au plus` }, 400);
+  if (photos.some(f => f.size > MAX_OCTETS)) return rep({ erreur: "photo trop lourde" }, 400);
+  const mot = String(form.get("mot") || "").slice(0, 1000).trim();
+
+  const quand = new Date();
+  const envoi = "envoi-" + quand.toISOString().replace(/[-:T.Z]/g, "").slice(0, 14);
+  const noms = [];
+  for (const [i, f] of photos.entries()) {
+    const nom = `${envoi}-${i + 1}.jpg`;
+    const fd = new FormData();
+    fd.append("attachment", new File([await f.arrayBuffer()], nom, { type: f.type }));
+    const r = await fetch(`https://api.clickup.com/api/v2/task/${env.CU_RECETTES}/attachment`, {
+      method: "POST", headers: { Authorization: env.CLICKUP_API_TOKEN }, body: fd,
+    });
+    if (!r.ok) return rep({ erreur: "ClickUp a refusé la photo", status: r.status }, 502);
+    noms.push(nom);
+  }
+  const date = quand.toLocaleString("fr-FR", { timeZone: "Europe/Paris", dateStyle: "short", timeStyle: "short" });
+  const texte = `[Carnet] Nouvelle recette envoyée par Serge le ${date} (${envoi}) : ${noms.length} photo${noms.length > 1 ? "s" : ""}, ${noms.join(", ")}.` + (mot ? `\nSon mot : « ${mot} »` : "");
+  await fetch(`https://api.clickup.com/api/v2/task/${env.CU_RECETTES}/comment`, {
+    method: "POST", headers: { Authorization: env.CLICKUP_API_TOKEN, "content-type": "application/json" },
+    body: JSON.stringify({ comment_text: texte, notify_all: true }),
+  });
+
+  const attente = await lire(env, "attente", []);
+  attente.push({ envoi, quand: quand.toISOString(), photos: noms, mot });
+  await env.RECETTES.put("attente", JSON.stringify(attente));
+  return rep({ ok: true, envoi });
 }
 
 export async function recettesApi(request, env, chemin) {
   if (!env.RECETTES) return rep({ erreur: "stockage non branché" }, 503);
 
-  if (chemin === "avis" && request.method === "GET") return rep(await lire(env));
+  if (chemin === "avis" && request.method === "GET") return rep(await lire(env, "avis", {}));
+  if (chemin === "attente" && request.method === "GET") return rep({ nombre: (await lire(env, "attente", [])).length });
+  if (chemin === "ajout" && request.method === "POST") return ajout(request, env);
 
   const m = chemin.match(/^avis\/([a-z0-9-]{1,80})$/);
   if (m && request.method === "POST") {
     let d;
     try { d = await request.json(); } catch { return rep({ erreur: "requête illisible" }, 400); }
-    const tous = await lire(env);
+    const tous = await lire(env, "avis", {});
     const a = tous[m[1]] || { note: 0, commentaire: "", retiree: false };
     if ("note" in d) {
       const n = Number(d.note);

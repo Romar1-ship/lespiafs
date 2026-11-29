@@ -94,7 +94,7 @@ button{font:inherit;color:inherit}
 .steps li::before{content:counter(s);font-variant-numeric:lining-nums;font-family:var(--f-title);font-weight:400;font-size:1.8rem;line-height:1.1;color:var(--acc)}
 .steps strong{display:block;font-family:var(--f-title);font-style:italic;font-weight:400;font-size:1.15rem}
 .missing{border-left:2px solid var(--acc);padding:.3rem 0 .3rem 1rem;margin-top:1.4rem;font-size:.98rem;color:var(--muted);font-style:italic}
-.src{margin-top:2.4rem;color:var(--muted);font-size:.85rem;text-align:center}
+.src{margin-top:2.4rem;color:var(--muted);font-size:.7rem;line-height:1.5;text-align:center;opacity:.85}
 .src a{color:var(--muted)}
 
 /* Avis : étoiles, commentaire, retrait */
@@ -109,9 +109,23 @@ textarea{width:100%;min-height:7rem;font:inherit;font-size:1.05rem;padding:.75re
 .actions{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:.7rem}
 .retrait{margin-top:2.6rem;border-top:1px solid var(--line);padding-top:1.2rem;text-align:center}
 .retrait .actions{justify-content:center}
+.trash{display:flex;align-items:center;justify-content:center;gap:.6rem;width:100%;min-height:52px;border:1px solid var(--line);background:var(--surface);border-radius:2px;padding:.6rem 1rem;font-size:1rem;color:var(--ink);cursor:pointer}
+.trash svg{flex:none;color:var(--acc)}
 .confirm{border:1px solid var(--line);background:var(--surface);padding:1rem;margin-top:.8rem;text-align:left}
 .confirm p{margin:0 0 .6rem;font-size:.98rem}
 .banner{border:1px solid var(--acc);padding:.9rem 1rem;margin-top:1rem;font-size:.98rem}
+/* Ajouter une recette */
+.add{display:inline-flex;align-items:center;justify-content:center;margin-top:1.1rem;min-height:48px;padding:.55rem 1.3rem;border:1px solid var(--ink);border-radius:2px;text-decoration:none;font-size:.8rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
+.attente{margin:.7rem 0 0;color:var(--muted);font-family:var(--f-title);font-style:italic;font-size:1rem}
+.aj p.intro{color:var(--muted);text-align:center;margin:.8rem 0 1.4rem}
+.pick{display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;min-height:7rem;border:1px dashed var(--acc);background:var(--surface);color:var(--ink);font-size:1.05rem;cursor:pointer;text-align:center;padding:1rem}
+.pick input{position:absolute;width:1px;height:1px;opacity:0}
+.thumbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem;margin-top:.8rem}
+.thumbs div{position:relative}
+.thumbs img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:2px;display:block}
+.thumbs button{position:absolute;top:.2rem;right:.2rem;width:32px;height:32px;border:0;border-radius:50%;background:var(--ink);color:var(--on-ink);font-size:1rem;cursor:pointer}
+.merci{text-align:center;margin-top:2rem}
+.merci h1{font-style:italic}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
 </head>
@@ -123,7 +137,7 @@ textarea{width:100%;min-height:7rem;font:inherit;font-size:1.05rem;padding:.75re
 let R = [], A = {};
 const ORDRE=["Apéritif","Entrée","Plat","Accompagnement","Sauce","Pain","Dessert","Conserve","Boisson","Élixir santé"];
 const app = document.getElementById("app");
-let filter = "Tout", query = "", voirRetirees = false;
+let filter = "Tout", query = "", voirRetirees = false, ATT = 0;
 let lock = null;
 const LOGO = `<svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="var(--logo)"/><g fill="none" stroke="#F6F2EA" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"><path d="M34 58 C24 57 20 48 24 41 C27 35 34 33 39 35 C40 27 46 23 51 23 C57 23 62 27 63 34 C68 31 76 34 78 41 C81 49 75 57 67 58"/><path d="M34 58 L36 73 H65 L67 58"/><path d="M36 66 H65"/></g></svg>`;
 
@@ -162,6 +176,7 @@ function home(){
       <div class="brand">${LOGO}<h1>Les recettes de Serge</h1></div>
       <p class="count">${voirRetirees ? retirees.length+" recettes retirées" : actives.length+" recettes"}</p>
       <p class="tip">${voirRetirees ? "Ouvrez une recette pour la remettre dans le carnet" : "Touchez une recette pour l'ouvrir"}</p>
+      ${voirRetirees ? "" : `<a class="add" href="#ajouter">+ Ajouter une recette</a>${ATT?`<p class="attente">${ATT} recette${ATT>1?"s":""} en cours d'ajout</p>`:""}`}
       <input class="search" id="q" type="search" placeholder="Chercher : betterave, gâteau…" value="${esc(query)}" aria-label="Chercher une recette">
     </header>
     <div class="cats" role="group" aria-label="Catégories">
@@ -207,7 +222,7 @@ function recipe(r){
       <textarea id="com" aria-label="Mon commentaire" placeholder="Une astuce, un réglage, ce que j'ai changé…">${esc(a.commentaire)}</textarea>
       <div class="actions"><button class="btn" id="enrCom">Enregistrer le commentaire</button><span class="etat" id="etatCom" aria-live="polite"></span></div>
       ${a.retiree?"":`<div class="retrait">
-        <button class="btn sec" id="retirer">Retirer cette recette du carnet</button>
+        <button class="trash" id="retirer"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M10 11v6M14 11v6"/><path d="M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12"/><path d="M9 7V4h6v3"/></svg>Retirer cette recette du carnet</button>
         <div class="confirm" id="confirm" hidden>
           <p>La recette disparaît de la liste. Elle reste dans « Recettes retirées », en bas du carnet, d'où vous pouvez la remettre.</p>
           <div class="actions"><button class="btn" id="oui">Oui, la retirer</button><button class="btn sec" id="non">Annuler</button></div>
@@ -247,6 +262,56 @@ function recipe(r){
   });
 }
 
+function ajouter(){
+  let fichiers=[];
+  app.innerHTML = `
+    <div class="bar"><a class="back" href="#">← Toutes les recettes</a></div>
+    <article class="r aj">
+      <span class="kicker">Nouvelle recette</span>
+      <h1>Ajouter une recette</h1>
+      <p class="intro">Photographiez la fiche, ou choisissez une capture d'écran. Jusqu'à 4 photos si la recette tient sur plusieurs pages.</p>
+      <label class="pick"><input type="file" id="f" accept="image/*" multiple>Prendre ou choisir une photo</label>
+      <div class="thumbs" id="th"></div>
+      <h2>Un mot, si vous voulez</h2>
+      <textarea id="mot" aria-label="Un mot sur la recette" placeholder="Le nom de la recette, d'où elle vient…"></textarea>
+      <div class="actions" style="justify-content:center;margin-top:1.4rem"><button class="btn" id="env" disabled>Envoyer la recette</button></div>
+      <p class="etat" id="etat" aria-live="polite" style="text-align:center;margin-top:.8rem"></p>
+    </article>`;
+  window.scrollTo(0,0);
+  const th=document.getElementById("th"), env=document.getElementById("env"), etat=document.getElementById("etat");
+  const montrer=()=>{
+    th.innerHTML=fichiers.map((f,i)=>`<div><img src="${URL.createObjectURL(f)}" alt="Photo ${i+1}"><button data-i="${i}" aria-label="Retirer la photo ${i+1}">×</button></div>`).join("");
+    th.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{fichiers.splice(+b.dataset.i,1);montrer()}));
+    env.disabled=!fichiers.length; etat.textContent=fichiers.length>4?"4 photos au plus : retirez-en une.":"";
+    if(fichiers.length>4) env.disabled=true;
+  };
+  document.getElementById("f").addEventListener("change",e=>{fichiers=fichiers.concat([...e.target.files]);e.target.value="";montrer()});
+  env.addEventListener("click",async()=>{
+    env.disabled=true; etat.textContent="Envoi en cours…";
+    try{
+      const fd=new FormData();
+      for(const f of fichiers) fd.append("photo", await reduire(f), "photo.jpg");
+      fd.append("mot", document.getElementById("mot").value);
+      const r=await fetch("api/ajout",{method:"POST",body:fd});
+      if(!r.ok) throw new Error(r.status);
+      ATT++;
+      app.innerHTML=`<div class="bar"><a class="back" href="#">← Toutes les recettes</a></div>
+        <div class="merci"><span class="kicker">C'est envoyé</span><h1>Merci !</h1>
+        <p class="intro" style="color:var(--muted);margin:1rem 0 1.6rem">La recette est bien arrivée. Elle sera mise en page et rejoindra le carnet, avec sa photo.</p>
+        <a class="add" href="#">Retour au carnet</a></div>`;
+    }catch(e){ env.disabled=false; etat.textContent="L'envoi n'a pas marché : vérifiez la connexion, puis réessayez."; }
+  });
+}
+// Réduit une photo à 2000 px de côté au plus, en JPEG, pour un envoi rapide.
+async function reduire(f){
+  try{
+    const b=await createImageBitmap(f), k=Math.min(1,2000/Math.max(b.width,b.height));
+    const c=document.createElement("canvas"); c.width=Math.round(b.width*k); c.height=Math.round(b.height*k);
+    c.getContext("2d").drawImage(b,0,0,c.width,c.height);
+    return await new Promise(ok=>c.toBlob(x=>ok(x||f),"image/jpeg",.85));
+  }catch(e){ return f; }
+}
+
 async function toggleWake(){
   const b=document.getElementById("wake");
   try{
@@ -258,14 +323,16 @@ async function toggleWake(){
 
 function route(){
   const id=location.hash.slice(1);
+  if(id==="ajouter") return ajouter();
   const r=R.find(x=>x.id===id);
   r?recipe(r):home();
 }
 window.addEventListener("hashchange",route);
 Promise.all([
   fetch("recettes.json").then(x=>x.json()),
-  fetch("api/avis",{cache:"no-store"}).then(x=>x.ok?x.json():{}).catch(()=>({}))
-]).then(([d,a])=>{R=d;A=a||{};route()})
+  fetch("api/avis",{cache:"no-store"}).then(x=>x.ok?x.json():{}).catch(()=>({})),
+  fetch("api/attente",{cache:"no-store"}).then(x=>x.ok?x.json():{}).catch(()=>({}))
+]).then(([d,a,t])=>{R=d;A=a||{};ATT=(t&&t.nombre)||0;route()})
  .catch(()=>{app.innerHTML='<p class="empty" style="padding-top:2rem">Les recettes ne se chargent pas. Vérifiez la connexion internet, puis rouvrez la page.</p>'});
 </script>
 </body>
