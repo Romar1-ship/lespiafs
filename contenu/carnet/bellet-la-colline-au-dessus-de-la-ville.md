@@ -25,7 +25,7 @@ Vous montez voir les vignes un peu avant le soir. Vous regardez de près les ter
 
 Le lundi suivant, la colline est à la même place. Vous reprenez votre page là où vous l'aviez laissée.
 
-*L'abus d'alcool est dangereux pour la santé.*
+L'abus d'alcool est dangereux pour la santé.
 
 [Découvrir l'appartement →](/bail-mobilite/)
 
