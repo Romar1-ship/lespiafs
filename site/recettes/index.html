@@ -188,12 +188,12 @@ function home(){
     <header class="top">
       <div class="brand">${LOGO}<h1>${document.title}</h1></div>
       <p class="count">${voirRetirees ? retirees.length+" recettes retirées" : actives.length+(actives.length>1?" recettes":" recette")}</p>
-      <p class="tip">${voirRetirees ? "Ouvrez une recette pour la remettre dans le carnet" : "Touchez une recette pour l'ouvrir"}</p>
+      ${R.length?`<p class="tip">`:`<p class="tip" hidden>`}${voirRetirees ? "Ouvrez une recette pour la remettre dans le carnet" : "Touchez une recette pour l'ouvrir"}</p>
       ${voirRetirees ? "" : `<a class="add" href="#ajouter">+ Ajouter une recette</a>${ATT?`<p class="attente">${ATT} recette${ATT>1?"s":""} en cours d'ajout</p>`:""}`}
-      <input class="search" id="q" type="search" placeholder="${MANOU?"Chercher : quiche, cake, feuilleté…":"Chercher : betterave, gâteau…"}" value="${esc(query)}" aria-label="Chercher une recette">
+      <input class="search" id="q" type="search" ${R.length?"":"hidden"} placeholder="${MANOU?"Chercher : quiche, cake, feuilleté…":"Chercher : betterave, gâteau…"}" value="${esc(query)}" aria-label="Chercher une recette">
     </header>
     <div class="cats" role="group" aria-label="Catégories">
-      ${cats.map(c=>`<button class="cat" aria-pressed="${c===filter}" data-c="${esc(c)}">${esc(c)}</button>`).join("")}
+      ${cats.length<2?"":cats.map(c=>`<button class="cat" aria-pressed="${c===filter}" data-c="${esc(c)}">${esc(c)}</button>`).join("")}
     </div>
     <ul class="list">
       ${items.map(r=>{const n=avis(r.id).note; return `<li><a class="item" href="#${r.id}">
