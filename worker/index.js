@@ -17,8 +17,8 @@ async function pageManou(request, env) {
   if (!r.ok) return r;
   const html = (await r.text())
     .replace('<html lang="fr">', '<html lang="fr" data-carnet="manou">')
-    .replaceAll("Les recettes de Serge", "Les recettes de Manou")
-    .replace('name="apple-mobile-web-app-title" content="Recettes"', 'name="apple-mobile-web-app-title" content="Manou"');
+    .replaceAll("Les recettes de Sergio", "Les recettes de Mayelle")
+    .replace('name="apple-mobile-web-app-title" content="Sergio"', 'name="apple-mobile-web-app-title" content="Mayelle"');
   const h = new Headers(r.headers);
   h.set("x-robots-tag", "noindex, nofollow, noimageindex");
   h.delete("content-length"); h.delete("etag");

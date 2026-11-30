@@ -1,6 +1,6 @@
 {
-  "name": "Les recettes de Serge",
-  "short_name": "Recettes",
+  "name": "Les recettes de Sergio",
+  "short_name": "Sergio",
   "start_url": "/recettes/",
   "scope": "/recettes/",
   "display": "standalone",

@@ -7,8 +7,8 @@
 // Deux carnets, même code : Serge (/recettes/, clés « avis » et « attente », ligne CU_RECETTES)
 // et Manou (/manou/, clés « manou:avis » et « manou:attente », ligne CU_RECETTES_MANOU).
 export const CARNETS = {
-  serge: { nom: "Serge", cle: "", tache: "CU_RECETTES" },
-  manou: { nom: "Manou", cle: "manou:", tache: "CU_RECETTES_MANOU" },
+  serge: { nom: "Sergio", cle: "", tache: "CU_RECETTES" },
+  manou: { nom: "Mayelle", cle: "manou:", tache: "CU_RECETTES_MANOU" },
 };
 
 const ENTETES = {
