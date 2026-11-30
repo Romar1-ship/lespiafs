@@ -10,7 +10,7 @@
 		"directory": "./site",
 		"binding": "ASSETS",
 		"not_found_handling": "404-page",
-		"run_worker_first": ["/board", "/board/*", "/recettes/api/*", "/manou", "/manou/", "/manou/api/*"]
+		"run_worker_first": ["/board", "/board/*", "/recettes", "/recettes/*", "/manou", "/manou/*", "/recettes-sergio/api/*", "/recettes-mayelle", "/recettes-mayelle/", "/recettes-mayelle/api/*"]
 	},
 	// Le board : application Cloudflare Access « Board Les Piafs » sur lespiafsdescollines.com/board et www (code par e-mail),
 	// créée le 28/10/2026. ClickUp : liste Roadmap Les Piafs, tâches « 🌿 Feuille de route », « 📝 Le carnet », « 🌐 Plateformes ».

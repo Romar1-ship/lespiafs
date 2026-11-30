@@ -1,11 +1,11 @@
-// API du carnet « Les recettes de Serge » (/recettes/api/).
+// API des carnets « Les recettes de Sergio » (/recettes-sergio/api/) et « Les recettes de Mayelle » (/recettes-mayelle/api/).
 // 1. Avis : par recette, la note (0 à 3 étoiles), un commentaire et l'état « retirée » (une recette retirée se remet
 //    d'un geste : rien n'est effacé). Une seule clé du KV RECETTES, « avis » : { "<id>": { note, commentaire, retiree, maj } }.
 // 2. Ajout : Serge envoie 1 à 4 photos d'une recette, ou un lien (vidéo Facebook, page de recette), ou les deux. Elles partent en pièces jointes sur la ligne ClickUp CU_RECETTES
 //    (Priority Manager de Géraldine) avec un commentaire « [Carnet] », et l'envoi s'inscrit dans la clé « attente ».
 //    Sparkl traite ensuite l'envoi dans Claude Code et le retire de « attente » : aucune API payante.
-// Deux carnets, même code : Serge (/recettes/, clés « avis » et « attente », ligne CU_RECETTES)
-// et Manou (/manou/, clés « manou:avis » et « manou:attente », ligne CU_RECETTES_MANOU).
+// Deux carnets, même code : Sergio (/recettes-sergio/, clés « avis » et « attente », ligne CU_RECETTES)
+// et Mayelle (/recettes-mayelle/, clés « manou:avis » et « manou:attente », ligne CU_RECETTES_MANOU).
 export const CARNETS = {
   serge: { nom: "Sergio", cle: "", tache: "CU_RECETTES" },
   manou: { nom: "Mayelle", cle: "manou:", tache: "CU_RECETTES_MANOU" },

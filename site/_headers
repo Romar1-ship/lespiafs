@@ -1,9 +1,9 @@
 # Le carnet de recettes familial n'est pas indexé : page, données, photos et icônes.
-/recettes
+/recettes-sergio
   X-Robots-Tag: noindex, nofollow, noimageindex
-/recettes/*
+/recettes-sergio/*
   X-Robots-Tag: noindex, nofollow, noimageindex
-/manou
+/recettes-mayelle
   X-Robots-Tag: noindex, nofollow, noimageindex
-/manou/*
+/recettes-mayelle/*
   X-Robots-Tag: noindex, nofollow, noimageindex

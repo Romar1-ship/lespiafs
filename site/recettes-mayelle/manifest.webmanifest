@@ -1,14 +1,14 @@
 {
   "name": "Les recettes de Mayelle",
   "short_name": "Mayelle",
-  "start_url": "/manou/",
-  "scope": "/manou/",
+  "start_url": "/recettes-mayelle/",
+  "scope": "/recettes-mayelle/",
   "display": "standalone",
   "background_color": "#F6F2EA",
   "theme_color": "#F6F2EA",
   "lang": "fr",
   "share_target": {
-    "action": "/manou/",
+    "action": "/recettes-mayelle/",
     "method": "GET",
     "params": {
       "title": "title",
@@ -18,12 +18,12 @@
   },
   "icons": [
     {
-      "src": "/manou/icon-192.png",
+      "src": "/recettes-mayelle/icon-192.png",
       "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "/manou/icon-512.png",
+      "src": "/recettes-mayelle/icon-512.png",
       "sizes": "512x512",
       "type": "image/png"
     }
