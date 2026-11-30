@@ -3,3 +3,7 @@
   X-Robots-Tag: noindex, nofollow, noimageindex
 /recettes/*
   X-Robots-Tag: noindex, nofollow, noimageindex
+/manou
+  X-Robots-Tag: noindex, nofollow, noimageindex
+/manou/*
+  X-Robots-Tag: noindex, nofollow, noimageindex

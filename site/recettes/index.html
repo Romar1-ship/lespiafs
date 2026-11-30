@@ -10,10 +10,10 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Recettes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="apple-touch-icon" href="/recettes/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="32x32" href="/recettes/icon-32.png">
-<link rel="icon" type="image/png" sizes="192x192" href="/recettes/icon-192.png">
-<link rel="manifest" href="/recettes/manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:ital,wght@0,400;0,600;1,400&display=swap">
 <style>
@@ -21,7 +21,7 @@
    Titres en Playfair Display, texte en Inter (lisible au téléphone), intitulés en petites capitales espacées. */
 :root{
   --bg:#F6F2EA; --surface:#FBF9F4; --ink:#1B1A18; --muted:#6B645A; --line:#E1D9CB;
-  --acc:#8C6A3F; --acc-soft:#EEE6D8; --done:#ABA396; --star:#8C6A3F; --star-off:#D8CFBF; --logo:#1B1A18; --on-ink:#F6F2EA;
+  --acc:#8C6A3F; --acc-soft:#EEE6D8; --done:#ABA396; --star:#8C6A3F; --star-off:#D8CFBF; --logo:#1B1A18; --on-ink:#F6F2EA; --btn:var(--ink); --on-btn:var(--on-ink);
   --f-text:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
   --f-title:"Playfair Display",Georgia,"Times New Roman",serif;
   --s-body:1.15rem; --s-step:1.2rem; --s-h1:2.1rem; --s-small:1rem;
@@ -29,6 +29,10 @@
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#151412; --surface:#1D1C19; --ink:#EFE9DF; --muted:#B5AC9E; --line:#34312B;
   --acc:#C9A46E; --acc-soft:#2A2620; --done:#6F685D; --star:#C9A46E; --star-off:#45403A; --logo:#2E2B26; --on-ink:#151412; color-scheme:dark}}
+/* Carnet de Manou : boutons et logo violets (aubergine), le reste identique au carnet de Serge. */
+:root[data-carnet="manou"]{--btn:#5B3D78; --on-btn:#FBF9F4; --logo:#5B3D78}
+@media (prefers-color-scheme: dark){:root[data-carnet="manou"]:not([data-theme="light"]){--btn:#B79AD6; --on-btn:#151412; --logo:#4A3263}}
+:root[data-carnet="manou"][data-theme="dark"]{--btn:#B79AD6; --on-btn:#151412; --logo:#4A3263}
 :root[data-theme="dark"]{
   --bg:#151412; --surface:#1D1C19; --ink:#EFE9DF; --muted:#B5AC9E; --line:#34312B;
   --acc:#C9A46E; --acc-soft:#2A2620; --done:#6F685D; --star:#C9A46E; --star-off:#45403A; --logo:#2E2B26; --on-ink:#151412; color-scheme:dark}
@@ -57,7 +61,7 @@ button{font:inherit;color:inherit}
 .search{width:100%;font:inherit;font-size:1.05rem;padding:.8rem 1rem;border:1px solid var(--line);border-radius:2px;background:var(--surface);color:var(--ink);margin-top:1.3rem}
 .cats{display:flex;flex-wrap:wrap;gap:.45rem;margin:1.1rem 0 .4rem;justify-content:center}
 .cat{border:1px solid var(--line);background:none;border-radius:2px;padding:.35rem .85rem;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;min-height:44px;color:var(--muted)}
-.cat[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--on-ink)}
+.cat[aria-pressed="true"]{background:var(--btn);border-color:var(--btn);color:var(--on-btn)}
 .list{grid-template-columns:minmax(0,1fr);display:grid;gap:0;margin-top:1rem;list-style:none;padding:0}
 .list li{border-bottom:1px solid var(--line)}
 .item{display:grid;grid-template-columns:84px minmax(0,1fr);gap:1.1rem;align-items:center;padding:.9rem 0;text-decoration:none;color:var(--ink);min-height:96px}
@@ -110,8 +114,8 @@ button{font:inherit;color:inherit}
 .lienl input{flex:1;min-width:0;font:inherit;font-size:1rem;padding:.7rem .9rem;border:1px solid var(--line);border-radius:2px;background:var(--surface);color:var(--ink);min-height:48px}
 .lienl .btn{flex:none}
 textarea{width:100%;min-height:7rem;font:inherit;font-size:1.05rem;padding:.75rem .9rem;border:1px solid var(--line);border-radius:2px;background:var(--surface);color:var(--ink);resize:vertical}
-.btn{border:1px solid var(--ink);background:var(--ink);color:var(--on-ink);border-radius:2px;padding:.6rem 1.2rem;font-size:.8rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;min-height:48px}
-.btn.sec{background:none;color:var(--ink)}
+.btn{border:1px solid var(--btn);background:var(--btn);color:var(--on-btn);border-radius:2px;padding:.6rem 1.2rem;font-size:.8rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;min-height:48px}
+.btn.sec{background:none;color:var(--btn)}
 .actions{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:.7rem}
 .retrait{margin-top:2.6rem;border-top:1px solid var(--line);padding-top:1.2rem;text-align:center}
 .retrait .actions{justify-content:center}
@@ -121,7 +125,7 @@ textarea{width:100%;min-height:7rem;font:inherit;font-size:1.05rem;padding:.75re
 .confirm p{margin:0 0 .6rem;font-size:.98rem}
 .banner{border:1px solid var(--acc);padding:.9rem 1rem;margin-top:1rem;font-size:.98rem}
 /* Ajouter une recette */
-.add{display:inline-flex;align-items:center;justify-content:center;margin-top:1.1rem;min-height:48px;padding:.55rem 1.3rem;border:1px solid var(--ink);border-radius:2px;text-decoration:none;font-size:.8rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
+.add{display:inline-flex;align-items:center;justify-content:center;margin-top:1.1rem;min-height:48px;padding:.55rem 1.3rem;border:1px solid var(--btn);border-radius:2px;text-decoration:none;font-size:.8rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--btn)}
 .attente{margin:.7rem 0 0;color:var(--muted);font-family:var(--f-title);font-style:italic;font-size:1rem}
 .aj p.intro{color:var(--muted);text-align:center;margin:.8rem 0 1.4rem}
 .pick{display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;min-height:7rem;border:1px dashed var(--acc);background:var(--surface);color:var(--ink);font-size:1.05rem;cursor:pointer;text-align:center;padding:1rem}
@@ -145,7 +149,10 @@ const ORDRE=["Apéritif","Entrée","Plat","Accompagnement","Sauce","Pain","Desse
 const app = document.getElementById("app");
 let filter = "Tout", query = "", voirRetirees = false, ATT = 0;
 let lock = null;
-const LOGO = `<svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="var(--logo)"/><g fill="none" stroke="#F6F2EA" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"><path d="M34 58 C24 57 20 48 24 41 C27 35 34 33 39 35 C40 27 46 23 51 23 C57 23 62 27 63 34 C68 31 76 34 78 41 C81 49 75 57 67 58"/><path d="M34 58 L36 73 H65 L67 58"/><path d="M36 66 H65"/></g></svg>`;
+const MANOU = document.documentElement.dataset.carnet === "manou";
+const LOGO = MANOU
+  ? `<svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="var(--logo)"/><g fill="none" stroke="#F6F2EA" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"><path d="M40 34 C36 29 44 25 40 19 M50 32 C46 27 54 23 50 17 M60 34 C56 29 64 25 60 19"/><ellipse cx="50" cy="52" rx="31" ry="10"/><ellipse cx="50" cy="51.5" rx="23" ry="6"/><path d="M19 52 L22.5 63 C36 71.5 64 71.5 77.5 63 L81 52"/><path d="M31 61 L32 66.5 M40.5 62.5 L41 68.5 M50 63 V69 M59.5 62.5 L59 68.5 M69 61 L68 66.5"/></g></svg>`
+  : `<svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="var(--logo)"/><g fill="none" stroke="#F6F2EA" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"><path d="M34 58 C24 57 20 48 24 41 C27 35 34 33 39 35 C40 27 46 23 51 23 C57 23 62 27 63 34 C68 31 76 34 78 41 C81 49 75 57 67 58"/><path d="M34 58 L36 73 H65 L67 58"/><path d="M36 66 H65"/></g></svg>`;
 
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 const avis = id => A[id] || {note:0, commentaire:"", retiree:false};
@@ -179,11 +186,11 @@ function home(){
     (!q || (r.titre+" "+r.ing.join(" ")+" "+avis(r.id).commentaire).toLowerCase().includes(q)));
   app.innerHTML = `
     <header class="top">
-      <div class="brand">${LOGO}<h1>Les recettes de Serge</h1></div>
-      <p class="count">${voirRetirees ? retirees.length+" recettes retirées" : actives.length+" recettes"}</p>
+      <div class="brand">${LOGO}<h1>${document.title}</h1></div>
+      <p class="count">${voirRetirees ? retirees.length+" recettes retirées" : actives.length+(actives.length>1?" recettes":" recette")}</p>
       <p class="tip">${voirRetirees ? "Ouvrez une recette pour la remettre dans le carnet" : "Touchez une recette pour l'ouvrir"}</p>
       ${voirRetirees ? "" : `<a class="add" href="#ajouter">+ Ajouter une recette</a>${ATT?`<p class="attente">${ATT} recette${ATT>1?"s":""} en cours d'ajout</p>`:""}`}
-      <input class="search" id="q" type="search" placeholder="Chercher : betterave, gâteau…" value="${esc(query)}" aria-label="Chercher une recette">
+      <input class="search" id="q" type="search" placeholder="${MANOU?"Chercher : quiche, cake, feuilleté…":"Chercher : betterave, gâteau…"}" value="${esc(query)}" aria-label="Chercher une recette">
     </header>
     <div class="cats" role="group" aria-label="Catégories">
       ${cats.map(c=>`<button class="cat" aria-pressed="${c===filter}" data-c="${esc(c)}">${esc(c)}</button>`).join("")}
@@ -192,7 +199,7 @@ function home(){
       ${items.map(r=>{const n=avis(r.id).note; return `<li><a class="item" href="#${r.id}">
         <img src="img/${r.id}.jpg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'ph',textContent:'${esc(r.titre[0])}'}))">
         <div><b>${esc(r.titre)}</b><span>${esc(r.cat)}${r.portions?" · "+esc(r.portions):""}</span>${n?`<span class="st" aria-label="${n} étoile${n>1?"s":""} sur 3">${etoiles(n)}</span>`:""}</div></a></li>`}).join("")
-        || `<li class="empty">Aucune recette ne correspond.</li>`}
+        || `<li class="empty">${R.length?"Aucune recette ne correspond.":"Le carnet est encore vide. Touchez « + Ajouter une recette » pour y mettre la première."}</li>`}
     </ul>
     ${voirRetirees ? `<button class="retirees" id="bascule">← Revenir au carnet</button>`
       : retirees.length ? `<button class="retirees" id="bascule">Recettes retirées (${retirees.length})</button>` : ""}`;

@@ -4,6 +4,12 @@
 // 2. Ajout : Serge envoie 1 à 4 photos d'une recette, ou un lien (vidéo Facebook, page de recette), ou les deux. Elles partent en pièces jointes sur la ligne ClickUp CU_RECETTES
 //    (Priority Manager de Géraldine) avec un commentaire « [Carnet] », et l'envoi s'inscrit dans la clé « attente ».
 //    Sparkl traite ensuite l'envoi dans Claude Code et le retire de « attente » : aucune API payante.
+// Deux carnets, même code : Serge (/recettes/, clés « avis » et « attente », ligne CU_RECETTES)
+// et Manou (/manou/, clés « manou:avis » et « manou:attente », ligne CU_RECETTES_MANOU).
+export const CARNETS = {
+  serge: { nom: "Serge", cle: "", tache: "CU_RECETTES" },
+  manou: { nom: "Manou", cle: "manou:", tache: "CU_RECETTES_MANOU" },
+};
 
 const ENTETES = {
   "content-type": "application/json; charset=utf-8",
@@ -17,8 +23,9 @@ async function lire(env, cle, defaut) {
   return (await env.RECETTES.get(cle, "json")) || defaut;
 }
 
-async function ajout(request, env) {
-  if (!env.CLICKUP_API_TOKEN || !env.CU_RECETTES) return rep({ erreur: "ClickUp non branché" }, 503);
+async function ajout(request, env, c) {
+  const tache = env[c.tache];
+  if (!env.CLICKUP_API_TOKEN || !tache) return rep({ erreur: "ClickUp non branché" }, 503);
   let form;
   try { form = await request.formData(); } catch { return rep({ erreur: "envoi illisible" }, 400); }
   const photos = form.getAll("photo").filter(f => f && typeof f === "object" && String(f.type).startsWith("image/"));
@@ -41,7 +48,7 @@ async function ajout(request, env) {
     const nom = `${envoi}-${i + 1}.jpg`;
     const fd = new FormData();
     fd.append("attachment", new File([await f.arrayBuffer()], nom, { type: f.type }));
-    const r = await fetch(`https://api.clickup.com/api/v2/task/${env.CU_RECETTES}/attachment`, {
+    const r = await fetch(`https://api.clickup.com/api/v2/task/${tache}/attachment`, {
       method: "POST", headers: { Authorization: env.CLICKUP_API_TOKEN }, body: fd,
     });
     if (!r.ok) return rep({ erreur: "ClickUp a refusé la photo", status: r.status }, 502);
@@ -49,30 +56,31 @@ async function ajout(request, env) {
   }
   const date = quand.toLocaleString("fr-FR", { timeZone: "Europe/Paris", dateStyle: "short", timeStyle: "short" });
   const contenu = [noms.length ? `${noms.length} photo${noms.length > 1 ? "s" : ""}, ${noms.join(", ")}` : "", lien ? `lien ${lien}` : ""].filter(Boolean).join(" ; ");
-  const texte = `[Carnet] Nouvelle recette envoyée par Serge le ${date} (${envoi}) : ${contenu}.` + (mot ? `\nSon mot : « ${mot} »` : "");
-  await fetch(`https://api.clickup.com/api/v2/task/${env.CU_RECETTES}/comment`, {
+  const texte = `[Carnet] Nouvelle recette envoyée par ${c.nom} le ${date} (${envoi}) : ${contenu}.` + (mot ? `\nSon mot : « ${mot} »` : "");
+  await fetch(`https://api.clickup.com/api/v2/task/${tache}/comment`, {
     method: "POST", headers: { Authorization: env.CLICKUP_API_TOKEN, "content-type": "application/json" },
     body: JSON.stringify({ comment_text: texte, notify_all: true }),
   });
 
-  const attente = await lire(env, "attente", []);
+  const attente = await lire(env, c.cle + "attente", []);
   attente.push({ envoi, quand: quand.toISOString(), photos: noms, lien, mot });
-  await env.RECETTES.put("attente", JSON.stringify(attente));
+  await env.RECETTES.put(c.cle + "attente", JSON.stringify(attente));
   return rep({ ok: true, envoi });
 }
 
-export async function recettesApi(request, env, chemin) {
+export async function recettesApi(request, env, chemin, carnet = "serge") {
+  const c = CARNETS[carnet];
   if (!env.RECETTES) return rep({ erreur: "stockage non branché" }, 503);
 
-  if (chemin === "avis" && request.method === "GET") return rep(await lire(env, "avis", {}));
-  if (chemin === "attente" && request.method === "GET") return rep({ nombre: (await lire(env, "attente", [])).length });
-  if (chemin === "ajout" && request.method === "POST") return ajout(request, env);
+  if (chemin === "avis" && request.method === "GET") return rep(await lire(env, c.cle + "avis", {}));
+  if (chemin === "attente" && request.method === "GET") return rep({ nombre: (await lire(env, c.cle + "attente", [])).length });
+  if (chemin === "ajout" && request.method === "POST") return ajout(request, env, c);
 
   const m = chemin.match(/^avis\/([a-z0-9-]{1,80})$/);
   if (m && request.method === "POST") {
     let d;
     try { d = await request.json(); } catch { return rep({ erreur: "requête illisible" }, 400); }
-    const tous = await lire(env, "avis", {});
+    const tous = await lire(env, c.cle + "avis", {});
     const a = tous[m[1]] || { note: 0, commentaire: "", retiree: false };
     if ("note" in d) {
       const n = Number(d.note);
@@ -83,7 +91,7 @@ export async function recettesApi(request, env, chemin) {
     if ("retiree" in d) a.retiree = !!d.retiree;
     a.maj = new Date().toISOString();
     tous[m[1]] = a;
-    await env.RECETTES.put("avis", JSON.stringify(tous));
+    await env.RECETTES.put(c.cle + "avis", JSON.stringify(tous));
     return rep(a);
   }
   return rep({ erreur: "inconnu" }, 404);
