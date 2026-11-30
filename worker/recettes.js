@@ -1,7 +1,7 @@
 // API du carnet « Les recettes de Serge » (/recettes/api/).
 // 1. Avis : par recette, la note (0 à 3 étoiles), un commentaire et l'état « retirée » (une recette retirée se remet
 //    d'un geste : rien n'est effacé). Une seule clé du KV RECETTES, « avis » : { "<id>": { note, commentaire, retiree, maj } }.
-// 2. Ajout : Serge envoie 1 à 4 photos d'une recette. Elles partent en pièces jointes sur la ligne ClickUp CU_RECETTES
+// 2. Ajout : Serge envoie 1 à 4 photos d'une recette, ou un lien (vidéo Facebook, page de recette), ou les deux. Elles partent en pièces jointes sur la ligne ClickUp CU_RECETTES
 //    (Priority Manager de Géraldine) avec un commentaire « [Carnet] », et l'envoi s'inscrit dans la clé « attente ».
 //    Sparkl traite ensuite l'envoi dans Claude Code et le retire de « attente » : aucune API payante.
 
@@ -22,10 +22,17 @@ async function ajout(request, env) {
   let form;
   try { form = await request.formData(); } catch { return rep({ erreur: "envoi illisible" }, 400); }
   const photos = form.getAll("photo").filter(f => f && typeof f === "object" && String(f.type).startsWith("image/"));
-  if (!photos.length) return rep({ erreur: "aucune photo" }, 400);
   if (photos.length > MAX_PHOTOS) return rep({ erreur: `${MAX_PHOTOS} photos au plus` }, 400);
   if (photos.some(f => f.size > MAX_OCTETS)) return rep({ erreur: "photo trop lourde" }, 400);
   const mot = String(form.get("mot") || "").slice(0, 1000).trim();
+  // Le lien (vidéo Facebook, page de recette) vient du champ lien, ou à défaut du premier lien collé dans le mot.
+  const brut = String(form.get("lien") || "").trim() || (mot.match(/https?:\/\/\S+/) || [""])[0];
+  let lien = "";
+  if (brut) {
+    try { const u = new URL(brut); if (/^https?:$/.test(u.protocol)) lien = u.href.slice(0, 1000); } catch {}
+    if (!lien) return rep({ erreur: "lien illisible" }, 400);
+  }
+  if (!photos.length && !lien) return rep({ erreur: "ni photo ni lien" }, 400);
 
   const quand = new Date();
   const envoi = "envoi-" + quand.toISOString().replace(/[-:T.Z]/g, "").slice(0, 14);
@@ -41,14 +48,15 @@ async function ajout(request, env) {
     noms.push(nom);
   }
   const date = quand.toLocaleString("fr-FR", { timeZone: "Europe/Paris", dateStyle: "short", timeStyle: "short" });
-  const texte = `[Carnet] Nouvelle recette envoyée par Serge le ${date} (${envoi}) : ${noms.length} photo${noms.length > 1 ? "s" : ""}, ${noms.join(", ")}.` + (mot ? `\nSon mot : « ${mot} »` : "");
+  const contenu = [noms.length ? `${noms.length} photo${noms.length > 1 ? "s" : ""}, ${noms.join(", ")}` : "", lien ? `lien ${lien}` : ""].filter(Boolean).join(" ; ");
+  const texte = `[Carnet] Nouvelle recette envoyée par Serge le ${date} (${envoi}) : ${contenu}.` + (mot ? `\nSon mot : « ${mot} »` : "");
   await fetch(`https://api.clickup.com/api/v2/task/${env.CU_RECETTES}/comment`, {
     method: "POST", headers: { Authorization: env.CLICKUP_API_TOKEN, "content-type": "application/json" },
     body: JSON.stringify({ comment_text: texte, notify_all: true }),
   });
 
   const attente = await lire(env, "attente", []);
-  attente.push({ envoi, quand: quand.toISOString(), photos: noms, mot });
+  attente.push({ envoi, quand: quand.toISOString(), photos: noms, lien, mot });
   await env.RECETTES.put("attente", JSON.stringify(attente));
   return rep({ ok: true, envoi });
 }

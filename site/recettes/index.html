@@ -103,6 +103,9 @@ button{font:inherit;color:inherit}
 .star{border:0;background:none;padding:0;width:46px;height:46px;font-size:1.9rem;line-height:1;cursor:pointer;color:var(--star-off)}
 .star[aria-pressed="true"]{color:var(--star)}
 .etat{color:var(--muted);font-size:.9rem;font-style:italic;margin-left:.4rem}
+.lienl{display:flex;gap:.5rem}
+.lienl input{flex:1;min-width:0;font:inherit;font-size:1rem;padding:.7rem .9rem;border:1px solid var(--line);border-radius:2px;background:var(--surface);color:var(--ink);min-height:48px}
+.lienl .btn{flex:none}
 textarea{width:100%;min-height:7rem;font:inherit;font-size:1.05rem;padding:.75rem .9rem;border:1px solid var(--line);border-radius:2px;background:var(--surface);color:var(--ink);resize:vertical}
 .btn{border:1px solid var(--ink);background:var(--ink);color:var(--on-ink);border-radius:2px;padding:.6rem 1.2rem;font-size:.8rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;min-height:48px}
 .btn.sec{background:none;color:var(--ink)}
@@ -269,37 +272,52 @@ function ajouter(){
     <article class="r aj">
       <span class="kicker">Nouvelle recette</span>
       <h1>Ajouter une recette</h1>
-      <p class="intro">Photographiez la fiche, ou choisissez une capture d'écran. Jusqu'à 4 photos si la recette tient sur plusieurs pages.</p>
+      <p class="intro">Photographiez la fiche, choisissez une capture d'écran, ou collez le lien d'une vidéo de recette (Facebook, Instagram, YouTube…).</p>
       <label class="pick"><input type="file" id="f" accept="image/*" multiple>Prendre ou choisir une photo</label>
       <div class="thumbs" id="th"></div>
+      <h2>Ou le lien d'une vidéo</h2>
+      <div class="lienl"><input type="url" id="lien" inputmode="url" autocomplete="off" aria-label="Lien de la vidéo ou de la page" placeholder="https://www.facebook.com/…" value="${esc(PARTAGE)}">
+        <button class="btn sec" id="coller" type="button">Coller</button></div>
       <h2>Un mot, si vous voulez</h2>
       <textarea id="mot" aria-label="Un mot sur la recette" placeholder="Le nom de la recette, d'où elle vient…"></textarea>
       <div class="actions" style="justify-content:center;margin-top:1.4rem"><button class="btn" id="env" disabled>Envoyer la recette</button></div>
       <p class="etat" id="etat" aria-live="polite" style="text-align:center;margin-top:.8rem"></p>
     </article>`;
   window.scrollTo(0,0);
-  const th=document.getElementById("th"), env=document.getElementById("env"), etat=document.getElementById("etat");
+  const th=document.getElementById("th"), env=document.getElementById("env"), etat=document.getElementById("etat"), li=document.getElementById("lien");
+  PARTAGE="";
+  const lien=()=>{const m=li.value.match(/https?:\/\/\S+/);return m?m[0]:""};
   const montrer=()=>{
     th.innerHTML=fichiers.map((f,i)=>`<div><img src="${URL.createObjectURL(f)}" alt="Photo ${i+1}"><button data-i="${i}" aria-label="Retirer la photo ${i+1}">×</button></div>`).join("");
     th.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{fichiers.splice(+b.dataset.i,1);montrer()}));
-    env.disabled=!fichiers.length; etat.textContent=fichiers.length>4?"4 photos au plus : retirez-en une.":"";
-    if(fichiers.length>4) env.disabled=true;
+    const v=li.value.trim();
+    env.disabled=!(fichiers.length||lien())||fichiers.length>4;
+    etat.textContent=fichiers.length>4?"4 photos au plus : retirez-en une.":(v&&!lien()?"Le lien doit commencer par https://":"");
   };
+  li.addEventListener("input",montrer);
+  const coller=document.getElementById("coller");
+  if(!(navigator.clipboard&&navigator.clipboard.readText)) coller.hidden=true;
+  coller.addEventListener("click",async()=>{
+    try{ li.value=(await navigator.clipboard.readText()).trim(); montrer(); }
+    catch(e){ li.focus(); etat.textContent="Touchez la case, puis « Coller »."; }
+  });
   document.getElementById("f").addEventListener("change",e=>{fichiers=fichiers.concat([...e.target.files]);e.target.value="";montrer()});
+  montrer();
   env.addEventListener("click",async()=>{
     env.disabled=true; etat.textContent="Envoi en cours…";
     try{
       const fd=new FormData();
       for(const f of fichiers) fd.append("photo", await reduire(f), "photo.jpg");
+      fd.append("lien", lien());
       fd.append("mot", document.getElementById("mot").value);
       const r=await fetch("api/ajout",{method:"POST",body:fd});
-      if(!r.ok) throw new Error(r.status);
+      if(!r.ok){ const d=await r.json().catch(()=>({})); throw new Error(d.erreur||r.status); }
       ATT++;
       app.innerHTML=`<div class="bar"><a class="back" href="#">← Toutes les recettes</a></div>
         <div class="merci"><span class="kicker">C'est envoyé</span><h1>Merci !</h1>
         <p class="intro" style="color:var(--muted);margin:1rem 0 1.6rem">La recette est bien arrivée. Elle sera mise en page et rejoindra le carnet, avec sa photo.</p>
         <a class="add" href="#">Retour au carnet</a></div>`;
-    }catch(e){ env.disabled=false; etat.textContent="L'envoi n'a pas marché : vérifiez la connexion, puis réessayez."; }
+    }catch(e){ env.disabled=false; etat.textContent=e.message==="lien illisible"?"Ce lien n'est pas reconnu : copiez-le à nouveau depuis Facebook.":"L'envoi n'a pas marché : vérifiez la connexion, puis réessayez."; }
   });
 }
 // Réduit une photo à 2000 px de côté au plus, en JPEG, pour un envoi rapide.
@@ -328,6 +346,10 @@ function route(){
   r?recipe(r):home();
 }
 window.addEventListener("hashchange",route);
+// Partage depuis une autre application (Android : « Partager » > Recettes) : le lien arrive en paramètre et ouvre l'ajout.
+let PARTAGE="";
+{ const q=new URLSearchParams(location.search), t=["url","text","title","lien"].map(k=>q.get(k)||"").join(" "), m=t.match(/https?:\/\/\S+/);
+  if(m){ PARTAGE=m[0]; history.replaceState(null,"",location.pathname+"#ajouter"); } }
 Promise.all([
   fetch("recettes.json").then(x=>x.json()),
   fetch("api/avis",{cache:"no-store"}).then(x=>x.ok?x.json():{}).catch(()=>({})),
