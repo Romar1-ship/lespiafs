@@ -19,9 +19,9 @@ Pour l'appartement des Piafs des Collines, par mois, charges comprises :
 
 | Durée | Prix par mois |
 |---|---|
-| 1 à 10 mois | 3 650 € |
+| 1 à 10 mois | 2 650 € |
 
-Le prix est le même pour toutes les durées : loyer de 3 475 € et forfait de charges de 175 €, linge inclus. Pour un bail de 10 mois, le dernier mois de loyer est offert. Cette remise est accordée une seule fois, par bail, et ne modifie pas le loyer du bail.
+Le prix est le même pour toutes les durées : loyer de 2 475 € et forfait de charges de 175 €, linge inclus. Pour un bail de 10 mois, le dernier mois de loyer est offert. Cette remise est accordée une seule fois, par bail, et ne modifie pas le loyer du bail.
 
 Pour un service achats, cela veut dire une seule ligne de dépense par mois. Aucun abonnement à ouvrir, aucune facture d'énergie à refacturer.
 

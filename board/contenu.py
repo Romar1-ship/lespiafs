@@ -75,7 +75,7 @@ EMPREINTE = [
         ("difference", "La différence", dict(etat="foi", source=S_SITE,
             essentiel="Ni en bord de mer, ni en centre-ville : <em>au calme, face à la mer.</em>",
             tuiles=[("", "Une vraie maison", "Deux chambres, deux salles d'eau, deux terrasses, le jardin, la piscine partagée."),
-                    ("", "Un seul loyer", "3 650 € par mois, charges comprises, linge fourni. Bail de 10 mois : le dernier mois offert."),
+                    ("", "Un seul loyer", "2 650 € par mois, charges comprises, linge fourni. Bail de 10 mois : le dernier mois offert."),
                     ("", "Le prestige de la Riviera", "Monaco à 22 minutes, l'aéroport à 20, la mer à 7. Entre Sabbatical Homes et onefinestay.")])),
         ("territoire", "Le territoire", dict(etat="foi", source=S_SITE,
             essentiel="La colline de Bellet, <em>à l'ouest de Nice.</em>",
@@ -108,9 +108,9 @@ EMPREINTE = [
 
 # ---------------------------------------------------------------- L'OFFRE
 OFFRES = [
-    ("bail-mobilite", "1 à 10 mois · 3 650 € CC", "Le bail mobilité", "Le bail <em>mobilité</em>",
+    ("bail-mobilite", "1 à 10 mois · 2 650 € CC", "Le bail mobilité", "Le bail <em>mobilité</em>",
      "Pour une mission, une mutation, une formation ou des études : un logement où installer son travail, de 1 à 10 mois.", "foi",
-     [("Durée", "1 à 10 mois, sans renouvellement"), ("Prix", "3 650 € par mois charges comprises (loyer 3 475 € + forfait 175 €)"),
+     [("Durée", "1 à 10 mois, sans renouvellement"), ("Prix", "2 650 € par mois charges comprises (loyer 2 475 € + forfait 175 €)"),
       ("Bail de 10 mois", "Le dernier mois de loyer est offert"), ("Pièces", "Le justificatif du motif, avant la signature"),
       ("Garantie", "Caution de l'employeur ou caution personnelle ; aucun dépôt de garantie")],
      dict(etat="foi", source=S_DEC,

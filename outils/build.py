@@ -344,7 +344,7 @@ def accueil():
     <span class="sur">Location meublée à Nice</span>
     <h2>{"Un appartement vue mer à Nice, pour quelques mois ou pour les vacances" if SAISON_ACTIVE else "Un appartement vue mer à Nice, pour 1 à 10 mois"}</h2>
     <p>Sur la colline de Bellet, à l'ouest de Nice, Les Piafs des Collines est un appartement entier de 77,51 m² au premier étage d'une villa, avec deux terrasses et une vue totalement dégagée sur la Baie des Anges.</p>
-    <p><strong>En <a href="bail-mobilite/">location en bail mobilité à Nice</a></strong>, il loge pour 1 à 10 mois les professionnels en mission, en formation ou en mutation : meublé, 3 650 € par mois charges comprises, linge inclus. Les centres hospitaliers niçois sont à 12 à 16 minutes en voiture, l'aéroport à 20 minutes, Monaco à 22 minutes et Sophia Antipolis à 28 minutes.</p>
+    <p><strong>En <a href="bail-mobilite/">location en bail mobilité à Nice</a></strong>, il loge pour 1 à 10 mois les professionnels en mission, en formation ou en mutation : meublé, 2 650 € par mois charges comprises, linge inclus. Les centres hospitaliers niçois sont à 12 à 16 minutes en voiture, l'aéroport à 20 minutes, Monaco à 22 minutes et Sophia Antipolis à 28 minutes.</p>
     {PARA_SAISON if SAISON_ACTIVE else '<p>Deux vraies chambres, deux salles d\'eau, fibre, parking privé, linge fourni avec rechange : on arrive avec sa valise. <a class="bouton azur" style="margin-top:10px" href="bail-mobilite/">Voir l\'offre bail mobilité</a></p>'}
   </div>
   {img("terrasse-vue-mer", "Terrasse de l'appartement meublé avec vue sur la Baie des Anges à Nice")}
@@ -359,8 +359,8 @@ def accueil():
          "telephone": "+33611948235", "email": MAIL},
     ]
     contenu = (tete("Location bail mobilité à Nice, appartement vue mer | Les Piafs des Collines" if not SAISON_ACTIVE else "Bail mobilité & location saisonnière à Nice, vue mer | Les Piafs des Collines",
-                    "Appartement meublé de 77 m² vue Baie des Anges à Nice en bail mobilité de 1 à 10 mois : 3 650 € par mois charges comprises, linge inclus." if not SAISON_ACTIVE else
-                    "Appartement meublé de 77 m² vue Baie des Anges à Nice : bail mobilité de 1 à 10 mois, 3 650 € par mois charges comprises, ou location saisonnière.",
+                    "Appartement meublé de 77 m² vue Baie des Anges à Nice en bail mobilité de 1 à 10 mois : 2 650 € par mois charges comprises, linge inclus." if not SAISON_ACTIVE else
+                    "Appartement meublé de 77 m² vue Baie des Anges à Nice : bail mobilité de 1 à 10 mois, 2 650 € par mois charges comprises, ou location saisonnière.",
                     0, "index.html", jsonld)
                + "<main>" + corps.replace("{R}", "") + "</main>" + pied("mob", 0) + SCRIPT_REVEAL + "</body></html>\n")
     ecrire("index.html", propre(contenu))
@@ -689,13 +689,13 @@ FAQ_MOB = [
  ("Que comprend le loyer ?",
   "Le loyer et le forfait de charges (eau, électricité, climatisation, fibre, parking, piscine partagée), et le linge de lit et de toilette fourni avec rechange. Une bouteille de vin de Bellet vous attend à votre arrivée. Le locataire ne reçoit aucune facture d'énergie."),
  ("Combien coûte le bail mobilité ?",
-  "3 650 € par mois, charges comprises, pour toutes les durées : loyer de 3 475 € et forfait de charges de 175 €. Pour un bail de 10 mois, le dernier mois de loyer est offert. Cette remise est accordée une seule fois, par bail, et ne modifie pas le loyer du bail."),
+  "2 650 € par mois, charges comprises, pour toutes les durées : loyer de 2 475 € et forfait de charges de 175 €. Pour un bail de 10 mois, le dernier mois de loyer est offert. Cette remise est accordée une seule fois, par bail, et ne modifie pas le loyer du bail."),
  ("La garantie Visale est-elle acceptée ?",
   "Visale n'est pas mobilisable à ce niveau de loyer. La garantie prend la forme d'une caution de l'employeur ou d'une caution personnelle."),
  ("Le logement se loue-t-il pour des vacances ?",
   "Non. Logement loué uniquement en bail mobilité de 1 à 10 mois, à un locataire qui justifie d'un motif professionnel ou de formation (mission temporaire, mutation, formation, études, stage). Il ne se loue ni pour des vacances, ni à la nuit, ni en location touristique."),
  ("Peut-on louer un appartement à Nice pour 3 mois ?",
-  "Oui. Le bail mobilité se signe pour une durée de 1 à 10 mois, donc pour 3 mois. L'appartement se loue meublé et équipé, 3 650 € par mois charges comprises (dont 175 € de forfait de charges, sans régularisation), à un locataire en mission temporaire, en mutation professionnelle ou en formation."),
+  "Oui. Le bail mobilité se signe pour une durée de 1 à 10 mois, donc pour 3 mois. L'appartement se loue meublé et équipé, 2 650 € par mois charges comprises (dont 175 € de forfait de charges, sans régularisation), à un locataire en mission temporaire, en mutation professionnelle ou en formation."),
  ("Le bail mobilité s'applique-t-il dans les Alpes-Maritimes ?",
   "Oui. Le bail mobilité est prévu par la loi du 6 juillet 1989 (articles 25-12 à 25-18) et se signe à Nice comme dans le reste des Alpes-Maritimes. L'appartement se trouve à Nice, sur la colline de Bellet."),
  ("Peut-on habiter à Nice pour une mission à Monaco ou à Sophia Antipolis ?",
@@ -720,7 +720,7 @@ PIECES = [
  ("cuisine-equipee", "La véranda, 4,95 m²", "Lave-linge et sèche-linge. Le linge de lit et de toilette est fourni, avec rechange."),
  ("terrasse-vue-mer", "Les deux terrasses", "À l'est, 10,58 m² pour le lever du soleil. À l'ouest, 15,75 m² pour le soir, avec une table pour six sous le store et une plancha. Entre les deux, toute la baie."),
  ("piscine-vue-aerienne", "Le jardin, la piscine, le parking", "Un jardin, une piscine partagée et une place de parking privée, dans l'enceinte de la villa."),
- ("salon-canape-lit", "Le confort", "Climatisation réversible, pompe à chaleur, fibre. DPE C en énergie, A en climat."),
+ ("salon-canape-lit", "Le confort", "Climatisation réversible, pompe à chaleur, fibre. DPE B en énergie, A en climat."),
 ]
 
 # Tarifs et conditions : (intitulé, texte).
@@ -748,7 +748,7 @@ def bail_mobilite():
                          ("Véranda buanderie", "4,95 m²"), ("Pièces", "3, dont 2 chambres"), ("Chambres", "13,91 m² et 12,88 m²"),
                          ("Salles d'eau", "2, dont 1 privative avec douche à l'italienne"), ("WC", "1 indépendant"),
                          ("Situation", "1er étage d'une villa, logement traversant"), ("Vue", "Baie des Anges, dégagée")]),
-        ("Énergie et confort", [("DPE", "C en énergie, A en climat, valable jusqu'au 26/09/2036"), ("Coût énergie estimé", "850 à 1 210 € par an, inclus dans le forfait de charges"),
+        ("Énergie et confort", [("DPE", "B en énergie, A en climat, valable jusqu'au 26/09/2036"), ("Coût énergie estimé", "850 à 1 210 € par an, inclus dans le forfait de charges"),
                                 ("Chauffage et climatisation", "Pompe à chaleur, climatisation réversible"), ("Internet", "Fibre")]),
         ("Équipements", [("Cuisine", "Îlot à induction, four, micro-ondes, lave-vaisselle, réfrigérateur-congélateur"),
                          ("Linge", "Lave-linge, sèche-linge, fer à repasser"), ("Literie", "Draps, oreillers, couettes d'été et d'hiver, linge de toilette fournis"),
@@ -779,7 +779,7 @@ def bail_mobilite():
   <picture><source media="(max-width:700px)" srcset="{{R}}assets/img/hero-baie-mobile.jpg"><img class="fond" src="{{R}}assets/img/hero-baie.jpg" alt="La Baie des Anges vue depuis l'appartement, sur la colline de Bellet à Nice" fetchpriority="high"></picture>
   <div class="wrap">
     <h1 class="legende"><span class="h1-sur">Location en bail mobilité à Nice</span>Au-dessus de la Baie des Anges, un lieu pour penser.</h1>
-    <p class="lead">Nice, colline de Bellet. Un appartement meublé en hauteur, face à la mer, loué en bail mobilité de 1 à 10 mois à ceux qui viennent travailler sur la Riviera en mission temporaire ou en mutation, ou qui s'y forment.</p>
+    <p class="lead">Pour ceux qui viennent à Nice avec une œuvre à mener. Sur la colline de Bellet, un appartement de 77 m² rénové par un architecte, face à la mer, loué en bail mobilité de 1 à 10 mois pour une mission temporaire, une mutation ou une formation.</p>
     <a class="bouton" href="#demande">Demander une disponibilité</a>
   </div>
   <div class="timbre" aria-hidden="true"><span class="t-haut">Nice</span><span class="t-nom">Bellet</span><span class="t-bas">Côte d'Azur</span></div>
@@ -793,25 +793,73 @@ def bail_mobilite():
     <div>{pic("soleil")}<b>26<small>m<sup>2</sup></small></b><span>de terrasses vue mer</span></div>
     <div>{pic("avion")}<b>20<small>min</small></b><span>de l'aéroport international</span></div>
   </div>
-  <p class="contexte">T3 meublé de 77,51 m², premier étage d'une villa. Bail mobilité de 1 à 10 mois.</p>
+  <p class="contexte">T3 meublé de 77,51 m², premier étage d'une villa, rénové par un architecte. Bail mobilité de 1 à 10 mois.</p>
 </div></section>
 
-<section id="lieu"><div class="wrap split">
-  <div><h2>Une force tranquille</h2>
-  {paras("Il y a des lieux que l'on choisit pour leur adresse. Celui-ci, on le choisit pour ce que l'on voit en sortant sur la terrasse.",
-         "Au premier étage d'une villa, sur la colline de Bellet, l'appartement regarde toute la Baie des Anges. Le matin, le soleil se lève sur la terrasse. La vue ne bouge pas, et c'est elle qui vous pose : une force tranquille, stable.",
-         "Le logement est traversant. La lumière entre des deux côtés, et le soir, le soleil se couche sur les collines. D'une terrasse à l'autre, on voit tout, de la mer jusqu'aux crêtes.",
-         "Et les jours de tempête, la mer se couvre de moutons jusqu'à l'horizon. Vous êtes à l'abri, en hauteur, et vous regardez la puissance des éléments comme peu de gens la voient.")}</div>
+<section class="blanc ed" id="pour-qui"><div class="wrap">
+  <span class="sur">Pour qui</span><h2>Ceux qui <em>viennent</em> ici</h2>
+  <p class="intro-plan">Ceux qui montent sur la colline savent pourquoi ils viennent. Un travail précis, de 1 à 10 mois, et le besoin d'un lieu à eux pour le mener.</p>
+  <div class="scenes">
+    <div class="scene"><span class="sur">La chirurgienne en mission</span>{paras("Trois mois au CHU de Nice. Elle rentre du bloc, sort sur la terrasse, et la journée retombe d'un coup. Le soir, elle relit ses dossiers face à la mer.")}</div>
+    <div class="scene"><span class="sur">Le chercheur invité</span>{paras("Un semestre à l'université, un livre à finir. Chaque matin, deux heures d'écriture avant le premier cours, pendant que la baie s'éclaire.")}</div>
+    <div class="scene"><span class="sur">La dirigeante qui ouvre un bureau</span>{paras("Quelques mois pour lancer une filiale à Monaco, à 22 minutes en voiture hors trafic. La journée appartient aux rendez-vous. Le soir, la colline, le silence, et le temps de penser la suite.")}</div>
+    <div class="scene"><span class="sur">Le cadre muté</span>{paras("Sa famille le rejoindra à la rentrée. D'ici là, il apprend la ville, visite les écoles, choisit son quartier.")}</div>
+  </div>
+  <p class="note">Situations types, imaginées à partir des motifs qui ouvrent droit au bail mobilité. Ce ne sont pas des témoignages de locataires.</p>
+  <aside class="encadre"><span class="sur">{pic("plume", "pic-s")}Pour nos visiteurs américains</span>
+  {paras("Les ressortissants américains peuvent entrer dans l'espace Schengen sans visa pour 90 jours au plus sur une période de 180 jours. Au-delà, il faut un visa de type D, à demander avant le départ. Selon la nature de l'activité, une autorisation de travail peut s'y ajouter : renseignez-vous auprès du consulat de France.",
+         "Le bail mobilité, en clair : un bail meublé de 1 à 10 mois, pour une personne en mission, en formation ou en études. Il ne se renouvelle pas, il peut être modifié une seule fois par avenant, dans la limite de 10 mois au total, et la loi interdit tout dépôt de garantie. Le locataire peut partir à tout moment avec un préavis d'un mois.")}</aside>
+</div></section>
+
+<section class="sable ed" id="essayer"><div class="wrap split">
+  <div><span class="sur">Avant de s'installer</span><h2>Connaître Nice <em>avant</em> de s'y installer</h2>
+  {paras("Une mutation, c'est souvent une famille qui suit, une école à trouver, un quartier à choisir.",
+         "Quelques mois sur la colline laissent le temps de connaître Nice en y habitant : ses marchés, ses saisons, ses trajets du matin. On compare les quartiers, on visite sans se presser, et l'on décide en connaissance de cause, avant de s'engager ailleurs sur une location plus longue ou d'acheter.",
+         "Le bail mobilité accompagne une mutation : de 1 à 10 mois, sans dépôt de garantie, avec un préavis d'un mois.")}</div>
   {photo("vue-baie-de-nice")}
 </div></section>
 
-<section class="sable" id="acces"><div class="wrap split inverse">
-  <div><h2>La Riviera, terre de travail</h2>
-  {paras("Henri Matisse arrive à Nice en décembre 1917. La lumière le retient, pour des années.",
-         "En 1924, F. Scott Fitzgerald s'installe à la Villa Marie, à Saint-Raphaël, pour écrire The Great Gatsby.",
-         "Cette côte attire depuis longtemps ceux qui ont un travail à mener loin du bruit.",
-         "Aujourd'hui, Monaco est à 22 minutes de la colline, Sophia Antipolis à 28, l'aéroport international à 20. Les rendez-vous restent à portée. Le soir, vous remontez sur la colline.")}</div>
+<section class="blanc ed" id="lieu"><div class="wrap split">
+  <div><span class="sur">Le lieu</span><h2>Une force <em>tranquille</em></h2>
+  {paras("Il y a des lieux que l'on choisit pour leur adresse. Celui-ci, on le choisit pour ce que l'on voit en sortant sur la terrasse.",
+         "Au premier étage d'une villa, sur la colline de Bellet, l'appartement regarde toute la Baie des Anges. Le matin, le soleil se lève sur la terrasse. La vue ne bouge pas, et c'est elle qui vous pose : une force tranquille, stable.",
+         "Et les jours de tempête, la mer se couvre de moutons jusqu'à l'horizon. Vous êtes à l'abri, en hauteur, et vous regardez la puissance des éléments comme peu de gens la voient.")}</div>
   {photo("terrasse-vue-mer")}
+</div></section>
+
+<section class="blanc ed" id="travail"><div class="wrap split inverse">
+  <div><span class="sur">Le travail</span><h2>Équipé pour le <em>travail</em></h2>
+  {paras("Un architecte a redessiné l'appartement : des volumes ouverts, une cuisine à îlot, deux chambres, deux salles d'eau.",
+         "Dans la seconde chambre, une table de travail et la fibre. C'est ici que s'ouvre, enfin, le dossier qui attendait.",
+         "Le logement est traversant. Le matin, on travaille dans la lumière de l'est. L'après-midi, sur la terrasse ouest, à l'ombre du store. Le soir, le soleil se couche sur les collines.",
+         "Entre deux heures de travail, un café sur la terrasse, la baie en face. Puis la page reprend.")}</div>
+  {photo("cuisine-ilot")}
+</div></section>
+
+<section class="interlude"><div class="wrap"><p>Ici, tout invite à travailler : la lumière, une table de travail, la terrasse.</p></div></section>
+
+<section class="sable ed" id="trio"><div class="wrap">
+  <div class="trio">
+    <figure>{photo("jardin")}<figcaption>Le calme</figcaption></figure>
+    <figure>{photo("sejour-salle-a-manger")}<figcaption>La lumière</figcaption></figure>
+    <figure>{photo("vue-baie-de-nice")}<figcaption>La baie</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="sable ed" id="acces"><div class="wrap">
+  <span class="sur">La ville</span><h2>Nice à <em>portée</em></h2>
+  <div class="split haut">
+  <div><h3>Descendre en ville</h3>
+  {paras("Le bus 60 passe à 50 mètres de la villa. En 5 minutes, il descend la colline jusqu'au tram : moins de 10 minutes de la porte au quai, hors attente du bus.",
+         "À pied, il faut compter 15 minutes pour descendre, et le tram est en bas. En voiture, 5 minutes suffisent pour descendre la colline, et la plage est à 300 mètres du bas de la colline.",
+         "Le soir, inutile de chercher à se garer dans Nice. On descend en voiture ou non, et l'on remonte à pied ou, selon les horaires, en bus.",
+         "Les rendez-vous restent à portée : Monaco à 22 minutes, Sophia Antipolis à 28, l'aéroport à 20.")}
+  <p class="note">Temps en voiture hors trafic. Temps à pied et en bus estimés, hors attente du bus.</p></div>
+  <div><h3>Une ville qui nourrit le travail</h3>
+  {paras("Henri Matisse arrive à Nice en décembre 1917. La lumière le retient, pour des années. En 1924, F. Scott Fitzgerald s'installe à Saint-Raphaël pour écrire The Great Gatsby.",
+         "Cette côte attire depuis longtemps ceux qui ont un travail à mener loin du bruit. Le musée Matisse et le musée Marc Chagall sont à Nice. L'Opéra de Nice, les théâtres, et de Cannes à Monaco, une programmation qui court toute l'année.",
+         "À midi, le marché du Cours Saleya, dans le vieux Nice, déborde de fleurs, de fruits et de poisson, du mardi au dimanche. Le soir, une socca, ou un dîner sur la terrasse, face à la baie.")}</div>
+  </div>
 </div></section>
 
 <section class="blanc" id="logement"><div class="wrap">
@@ -821,35 +869,11 @@ def bail_mobilite():
   <div class="galerie" style="margin-top:70px">{gal}</div>
 </div></section>
 
-<section class="sable" id="vivre"><div class="wrap">
-  <h2>Un mois sur la Riviera</h2>
-  <div class="split">
-  <div><h3>La semaine</h3>
-  {paras("Les journées prennent leur rythme. Le matin appartient au travail. À midi, le marché du Cours Saleya, dans le vieux Nice, déborde de fleurs, de fruits et de poisson, du mardi au dimanche.",
-         "Le soir, la mer est à 7 minutes. Une socca dans le vieux Nice, ou un dîner sur la terrasse, face à la baie.",
-         "Sans voiture, le bus 60 passe à 50 mètres et rejoint le tram.")}
-  <h3>Autour de Nice</h3>
-  {paras("Et quand le dossier est refermé, la côte est à portée : Villefranche-sur-Mer, Saint-Jean-Cap-Ferrat, Èze, à 15 ou 20 minutes de Nice.")}
-  <p class="note">Temps indiqués depuis le centre de Nice, hors trafic. Le logement est sur la colline de Bellet, à l'ouest.</p></div>
-  {photo("jardin")}
-  </div>
-</div></section>
-
-<section class="blanc" id="pour-qui"><div class="wrap split">
-  <div><h2>Pour ceux dont le travail demande du temps</h2>
-  {paras("Dirigeants, fondateurs, chercheurs, professeurs invités, consultants en mission, médecins invités : l'appartement est fait pour ceux qui viennent à Nice pour un travail précis, un mois ou plus, et qui ont besoin d'un lieu à eux pour le mener.",
-         "Une table de travail, le calme, la lumière, et la Riviera à portée de rendez-vous.")}
-  <aside class="encadre"><span class="sur">{pic("plume", "pic-s")}Pour nos visiteurs américains</span>
-  {paras("Les ressortissants américains peuvent entrer dans l'espace Schengen sans visa pour 90 jours au plus sur une période de 180 jours. Au-delà, il faut un visa de type D, à demander avant le départ. Selon la nature de l'activité, une autorisation de travail peut s'y ajouter : renseignez-vous auprès du consulat de France.",
-         "Le bail mobilité, en clair : un bail meublé de 1 à 10 mois, pour une personne en mission, en formation ou en études. Il ne se renouvelle pas, il peut être modifié une seule fois par avenant, dans la limite de 10 mois au total, et la loi interdit tout dépôt de garantie. Le locataire peut partir à tout moment avec un préavis d'un mois.")}</aside></div>
-  {photo("chambre-2")}
-</div></section>
-
 <section class="azur" id="prix"><div class="wrap">
   <div class="prix-grille">
     <div><h2>Tarifs de la location en bail mobilité</h2>
-    <p class="phrase-prix">3 650 € par mois, charges comprises. <em>Même prix pour toutes les durées, de 1 à 10 mois.</em></p>
-    <p class="note">Détail : loyer 3 475 € + forfait de charges 175 € (eau, électricité, climatisation, fibre, parking, piscine partagée).</p></div>
+    <p class="phrase-prix">2 650 € par mois, charges comprises. <em>Même prix pour toutes les durées, de 1 à 10 mois.</em></p>
+    <p class="note">Détail : loyer 2 475 € + forfait de charges 175 € (eau, électricité, climatisation, fibre, parking, piscine partagée).</p></div>
     {photo("cuisine-sejour")}
   </div>
   <dl class="conditions">{"".join(f"<dt>{E(t)}</dt><dd>{E(x)}</dd>" for t, x in CONDITIONS)}</dl>
@@ -896,11 +920,11 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{{if(
   <p class="note" style="margin-top:18px">Ou directement : <a href="mailto:{MAIL}">{MAIL}</a> · <a href="tel:{TEL_LIEN}">{TEL}</a></p>
 </div></section>"""
     page("bail-mobilite/index.html", "Location bail mobilité Nice · Meublé 77 m² vue mer | Les Piafs des Collines",
-         "Location meublée en bail mobilité à Nice : 77 m² vue Baie des Anges, 2 chambres, parking, fibre. De 1 à 10 mois, 3 650 € par mois charges comprises.",
+         "Location meublée en bail mobilité à Nice : 77 m² vue Baie des Anges, 2 chambres, parking, fibre. De 1 à 10 mois, 2 650 € par mois charges comprises.",
          "mob", "", corps, SCRIPT_GALERIE, image="hero-baie", jsonld=[
             {"@context": "https://schema.org", "@type": "Apartment",
              "name": "Location en bail mobilité à Nice, Les Piafs des Collines",
-             "description": "Un appartement au-dessus de la Baie des Anges, pour ceux qui viennent travailler sur la Riviera. T3 meublé de 77,51 m², premier étage d'une villa. Bail mobilité de 1 à 10 mois. 3 650 € par mois, charges comprises.",
+             "description": "Un appartement au-dessus de la Baie des Anges, pour ceux qui viennent travailler sur la Riviera. T3 meublé de 77,51 m², premier étage d'une villa. Bail mobilité de 1 à 10 mois. 2 650 € par mois, charges comprises.",
              "url": BASE + "/bail-mobilite/", "address": ADRESSE_LD,
              "floorSize": {"@type": "QuantitativeValue", "value": 77.51, "unitCode": "MTK"}, "numberOfRooms": 3, "numberOfBedrooms": 2, "numberOfBathroomsTotal": 2,
              "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": n, "value": True} for n in
@@ -1069,14 +1093,14 @@ def dg_trajets(focus=()):
     return f'<figure class="dg dg-trajets"><figcaption class="dg-titre">{pic("repere", "pic-s")}Depuis l\'appartement, en voiture</figcaption><ul>{lignes}</ul><p class="dg-note">Minutes hors trafic. Bus 60 vers le tram ligne 2 à Magnan.</p></figure>'
 
 def dg_prix():
-    lignes = f'<li><span class="l">{pic("calendrier", "pic-s")}1 à 10 mois</span><span class="barre"><i style="width:100%"></i></span><b>3 650 €</b></li>'
+    lignes = f'<li><span class="l">{pic("calendrier", "pic-s")}1 à 10 mois</span><span class="barre"><i style="width:100%"></i></span><b>2 650 €</b></li>'
     return f'<figure class="dg dg-prix"><figcaption class="dg-titre">{pic("facture", "pic-s")}Prix par mois, charges comprises</figcaption><ul>{lignes}</ul><p class="dg-gain"><b>Dernier mois</b> de loyer offert pour un bail de 10 mois.</p></figure>'
 
 def dg_duree():
     case = "".join(f'<span class="c {"d" if m == 10 else "a"}">{m}</span>' for m in range(1, 11))
     return f'''<figure class="dg dg-duree"><figcaption class="dg-titre">{pic("calendrier", "pic-s")}Durée du bail, en mois</figcaption>
 <div class="mois">{case}</div>
-<div class="legende-dg"><span><i class="a"></i>1 à 10 mois · 3 650 € par mois</span><span><i class="d"></i>Bail de 10 mois · dernier mois de loyer offert</span></div></figure>'''
+<div class="legende-dg"><span><i class="a"></i>1 à 10 mois · 2 650 € par mois</span><span><i class="d"></i>Bail de 10 mois · dernier mois de loyer offert</span></div></figure>'''
 
 def dg_semestres():
     mois = ["nov.", "déc.", "janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct."]
@@ -1109,7 +1133,7 @@ DATAGRAPHIE = {
         (2, dg_semestres()), (5, dg_trajets(("CHU Pasteur 2", "Centre Antoine Lacassagne", "Clinique Kantys Centre"))), (7, dg_prix())],
     "logement-monaco-nice": [
         (2, dg_un_sur_quatre()), (3, dg_trajets(("Monaco", "Aéroport"))),
-        (6, encadre("À retenir", ["Monaco à 22 minutes en voiture, hors trafic.", "L'employeur peut régler le loyer, vous signez le bail.", "3 650 € par mois, charges comprises."]))],
+        (6, encadre("À retenir", ["Monaco à 22 minutes en voiture, hors trafic.", "L'employeur peut régler le loyer, vous signez le bail.", "2 650 € par mois, charges comprises."]))],
     "mission-nice-3-a-10-mois": [
         (1, encadre("À retenir", ["Bail mobilité de 1 à 10 mois, signé par la personne en mission.", "Un seul paiement par mois : loyer, forfait de charges et linge.", "Loyer exonéré de TVA (art. 261 D 4° du CGI)."])),
         (2, dg_prix()), (2, dg_compris())],
@@ -1158,7 +1182,7 @@ def guides_langue(langue):
         for k, t in enumerate(titres):
             corps_html = corps_html.replace(f"<h2>{t}</h2>", f'<h2 id="s{k + 1}"><span class="num">{pic(picto_titre(t), "pic-s")}{k + 1:02d}</span>{t}</h2>', 1)
         for n, bloc in DATAGRAPHIE.get(a["fichier"], []):
-            tableau = re.search(r'<div class="table">(?:(?!</div>).)*3 650 €.*?</div>', corps_html, re.S) if "dg-prix" in bloc else None
+            tableau = re.search(r'<div class="table">(?:(?!</div>).)*2 650 €.*?</div>', corps_html, re.S) if "dg-prix" in bloc else None
             if tableau:  # le graphique des prix remplace le tableau des prix de l'article
                 corps_html = corps_html.replace(tableau.group(0), bloc, 1); continue
             cible = f'<h2 id="s{n}"'

@@ -49,11 +49,11 @@ The price, per month, charges included:
 
 | Length | Price per month |
 |---|---|
-| 1 to 10 months | €3,650 |
+| 1 to 10 months | €2,650 |
 
-The price is the same for every length: rent of €3,475 plus a flat service-charge fee of €175, linens included. On a 10-month lease, the last month's rent is free. This concession applies once per lease and does not change the lease rent.
+The price is the same for every length: rent of €2,475 plus a flat service-charge fee of €175, linens included. On a 10-month lease, the last month's rent is free. This concession applies once per lease and does not change the lease rent.
 
-For a 6-month semester, the month is €3,650. The rent can be paid by your institution or your employer, with a letter of support. What this price includes is detailed in [the complete guide](/en/guides/bail-mobilite-nice-complete-guide).
+For a 6-month semester, the month is €2,650. The rent can be paid by your institution or your employer, with a letter of support. What this price includes is detailed in [the complete guide](/en/guides/bail-mobilite-nice-complete-guide).
 
 ## What is the apartment like?
 

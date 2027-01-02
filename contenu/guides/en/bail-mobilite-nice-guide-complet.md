@@ -90,9 +90,9 @@ For the Les Piafs des Collines apartment, per month, charges included:
 
 | Length | Price per month |
 |---|---|
-| 1 to 10 months | €3,650 |
+| 1 to 10 months | €2,650 |
 
-The price is the same for every length: rent of €3,475 plus a flat service-charge fee of €175, linens included. On a 10-month lease, the last month's rent is free. This concession applies once per lease and does not change the lease rent.
+The price is the same for every length: rent of €2,475 plus a flat service-charge fee of €175, linens included. On a 10-month lease, the last month's rent is free. This concession applies once per lease and does not change the lease rent.
 
 ## How do you end a bail mobilité?
 
@@ -110,7 +110,7 @@ The home rented under a bail mobilité at Les Piafs des Collines:
 - an island kitchen with induction hob, oven, microwave, dishwasher and fridge-freezer;
 - a 4.95 m² laundry veranda with washing machine and tumble dryer;
 - an enclosed parking space;
-- heat pump and reversible air conditioning, energy rating (DPE) C for energy and A for climate.
+- heat pump and reversible air conditioning, energy rating (DPE) B for energy and A for climate.
 
 The check-in inventory and the furniture list are drawn up jointly with you when you move in.
 

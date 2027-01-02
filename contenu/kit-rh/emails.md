@@ -14,7 +14,7 @@ Référencez-vous des logements proposés directement par des propriétaires pou
 
 Les Piafs des Collines proposent un appartement entier de 77 m² sur la colline de Bellet : deux chambres, deux salles d'eau, une cuisine équipée et deux terrasses face à la Baie des Anges. Fibre, climatisation, linge de maison et parking privé sont prévus.
 
-Le tarif est de 3 650 €/mois charges comprises, pour 1 à 10 mois. Ménage et assurance habitation non compris. L'offre s'adresse notamment aux personnes dont la mobilité est prise en charge par leur employeur ; le bail mobilité reste signé par l'occupant éligible.
+Le tarif est de 2 650 €/mois charges comprises, pour 1 à 10 mois. Ménage et assurance habitation non compris. L'offre s'adresse notamment aux personnes dont la mobilité est prise en charge par leur employeur ; le bail mobilité reste signé par l'occupant éligible.
 
 À qui pouvons-nous transmettre la fiche logement ? Pouvez-vous également nous préciser vos conditions de référencement et vos éventuels frais ou conditions d'exclusivité ?
 
@@ -40,7 +40,7 @@ Vous accompagnez une mission de plusieurs mois ou une mutation à Nice ?
 
 Les Piafs des Collines proposent un appartement entier, meublé et équipé, sur la colline de Bellet. Ses 77 m², deux chambres, deux salles d'eau et sa cuisine permettent de s'installer au quotidien, pas seulement de disposer d'un endroit où dormir. Deux terrasses donnent sur la Baie des Anges.
 
-Le budget est de 3 650 €/mois charges comprises, pour 1 à 10 mois : énergie, fibre, parking et linge de maison sont inclus. Le ménage et l'assurance habitation ne sont pas compris.
+Le budget est de 2 650 €/mois charges comprises, pour 1 à 10 mois : énergie, fibre, parking et linge de maison sont inclus. Le ménage et l'assurance habitation ne sont pas compris.
 
 Le bail mobilité est signé par la personne logée après vérification de son éligibilité ; la prise en charge du loyer par l'employeur est possible.
 
@@ -66,7 +66,7 @@ Si votre établissement participe au logement d'un praticien accueilli à Nice e
 
 Les Piafs des Collines proposent un appartement meublé de 77 m² sur la colline de Bellet, avec deux chambres, deux salles d'eau, deux terrasses vue mer et une place de parking privée. Cuisine équipée, fibre, climatisation et linge de maison sont prévus.
 
-Le tarif est de 3 650 € par mois charges comprises, pour une durée de 1 à 10 mois. Le ménage et l'assurance habitation ne sont pas compris.
+Le tarif est de 2 650 € par mois charges comprises, pour une durée de 1 à 10 mois. Le ménage et l'assurance habitation ne sont pas compris.
 
 Le bail mobilité est signé par la personne logée, sous réserve d'éligibilité. Si l'établissement participe au loyer, il le fait par une lettre de prise en charge ; le bail reste au nom de l'occupant.
 
@@ -108,7 +108,7 @@ Vous recevez ce message à votre adresse professionnelle, en raison de vos fonct
 
 ## 5. Message de transfert interne
 
-Pour une mobilité professionnelle à Nice : Les Piafs des Collines, appartement entier meublé de 77 m² à Bellet, deux chambres, deux salles d'eau et deux terrasses vue mer. 3 650 €/mois charges comprises, de 1 à 10 mois. Prise en charge employeur possible, bail mobilité au nom de l'occupant éligible. Ménage et assurance habitation non compris. Fiche et disponibilités : contact@lespiafsdescollines.com · https://lespiafsdescollines.com/
+Pour une mobilité professionnelle à Nice : Les Piafs des Collines, appartement entier meublé de 77 m² à Bellet, deux chambres, deux salles d'eau et deux terrasses vue mer. 2 650 €/mois charges comprises, de 1 à 10 mois. Prise en charge employeur possible, bail mobilité au nom de l'occupant éligible. Ménage et assurance habitation non compris. Fiche et disponibilités : contact@lespiafsdescollines.com · https://lespiafsdescollines.com/
 
 ## 6. Réponse à un prospect intéressé (première réponse)
 

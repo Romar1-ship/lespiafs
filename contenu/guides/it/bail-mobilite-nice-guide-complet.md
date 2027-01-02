@@ -90,9 +90,9 @@ Per l'appartamento di Les Piafs des Collines, al mese, spese comprese:
 
 | Durata | Prezzo al mese |
 |---|---|
-| 1-10 mesi | 3.650 € |
+| 1-10 mesi | 2.650 € |
 
-Il prezzo è lo stesso per tutte le durate: canone di 3.475 € e forfait spese di 175 €, biancheria compresa. Per un contratto di 10 mesi, l'ultimo mese di canone è offerto. Lo sconto è concesso una sola volta per contratto e non modifica il canone del contratto.
+Il prezzo è lo stesso per tutte le durate: canone di 2.475 € e forfait spese di 175 €, biancheria compresa. Per un contratto di 10 mesi, l'ultimo mese di canone è offerto. Lo sconto è concesso una sola volta per contratto e non modifica il canone del contratto.
 
 ## Come recedere da un bail mobilité?
 
@@ -110,7 +110,7 @@ L'alloggio affittato in bail mobilité da Les Piafs des Collines:
 - una cucina con isola, piano a induzione, forno, microonde, lavastoviglie e frigorifero-congelatore;
 - una veranda lavanderia di 4,95 m² con lavatrice e asciugatrice;
 - un parcheggio chiuso;
-- pompa di calore e climatizzazione reversibile, classe energetica (DPE) C per l'energia e A per il clima.
+- pompa di calore e climatizzazione reversibile, classe energetica (DPE) B per l'energia e A per il clima.
 
 Il verbale di consegna e l'inventario degli arredi sono redatti in contraddittorio con Lei al momento dell'ingresso.
 

@@ -15,11 +15,11 @@ Rien n'est publié. Chaque publication attend l'accord de Géraldine.
 
 ## Textes alternatifs
 
-- **A** : Vue sur la Baie des Anges depuis Les Piafs des Collines, à Nice Bellet, avec des voiliers sur la mer. Texte : location en bail mobilité, à Nice pour travailler, bien chez vous pour en profiter. 77 m², 2 chambres, terrasses vue mer, de 1 à 10 mois, 3 650 € par mois charges comprises.
+- **A** : Vue sur la Baie des Anges depuis Les Piafs des Collines, à Nice Bellet, avec des voiliers sur la mer. Texte : location en bail mobilité, à Nice pour travailler, bien chez vous pour en profiter. 77 m², 2 chambres, terrasses vue mer, de 1 à 10 mois, 2 650 € par mois charges comprises.
 - **B** : Terrasse de l'appartement, fauteuils colorés et vue sur la mer. Texte : location en bail mobilité, votre journée était chargée, la vue est dégagée. Appartement meublé à Nice pour 1 à 10 mois, 2 chambres, fibre, parking privé.
 - **C** : Séjour de l'appartement meublé, table à manger et canapé, ouvert sur la terrasse. Texte : location en bail mobilité, en déplacement, pas entre deux valises. Un appartement entier, meublé et équipé, à Nice Bellet, 77 m², de 1 à 10 mois.
-- **D** : Première chambre de l'appartement, lit double et fenêtre. Texte : location en bail mobilité, une mission à Nice, un vrai chez-soi à l'arrivée. 2 chambres, 2 salles d'eau, de 1 à 10 mois, 3 650 € par mois charges comprises, prise en charge employeur possible.
-- **E** : Cuisine équipée avec îlot et tabourets, ouverte sur le séjour et la terrasse. Texte : location en bail mobilité, votre collaborateur vient pour plusieurs mois, proposez-lui un endroit où vivre. Appartement entier de 77 m² à Nice Bellet, 2 chambres, 3 650 € par mois charges comprises, de 1 à 10 mois, prise en charge employeur possible.
+- **D** : Première chambre de l'appartement, lit double et fenêtre. Texte : location en bail mobilité, une mission à Nice, un vrai chez-soi à l'arrivée. 2 chambres, 2 salles d'eau, de 1 à 10 mois, 2 650 € par mois charges comprises, prise en charge employeur possible.
+- **E** : Cuisine équipée avec îlot et tabourets, ouverte sur le séjour et la terrasse. Texte : location en bail mobilité, votre collaborateur vient pour plusieurs mois, proposez-lui un endroit où vivre. Appartement entier de 77 m² à Nice Bellet, 2 chambres, 2 650 € par mois charges comprises, de 1 à 10 mois, prise en charge employeur possible.
 
 ## Publication A · Lancement · Instagram, Facebook · visuel A (C en story)
 
@@ -30,7 +30,7 @@ Votre mission vous amène sur la Côte d'Azur ? Les Piafs des Collines proposent
 Deux chambres. Deux salles d'eau. Deux terrasses. Une cuisine équipée, la fibre et une place de parking privée.
 
 De 1 à 10 mois en bail mobilité, pour les personnes éligibles.
-3 650 € par mois, charges comprises. Ménage et assurance habitation non compris.
+2 650 € par mois, charges comprises. Ménage et assurance habitation non compris.
 
 Consultez le logement et envoyez vos dates :
 https://lespiafsdescollines.com/
@@ -43,7 +43,7 @@ Pendant une mission, on a aussi besoin de cuisiner, de s'installer, de retrouver
 
 À Nice Bellet, Les Piafs des Collines : 77 m² meublés, deux chambres et deux terrasses face à la mer.
 
-Bail mobilité de 1 à 10 mois, sous conditions d'éligibilité et de disponibilité. 3 650 €/mois charges comprises, hors ménage et assurance habitation.
+Bail mobilité de 1 à 10 mois, sous conditions d'éligibilité et de disponibilité. 2 650 €/mois charges comprises, hors ménage et assurance habitation.
 
 Vos dates : contact@lespiafsdescollines.com
 
@@ -56,7 +56,7 @@ Voici une proposition de logement à lui transmettre : Les Piafs des Collines, u
 • Deux chambres et deux salles d'eau.
 • Deux terrasses avec vue sur la Baie des Anges.
 • Cuisine équipée, fibre, climatisation et parking privé.
-• 3 650 € par mois charges comprises, pour 1 à 10 mois.
+• 2 650 € par mois charges comprises, pour 1 à 10 mois.
 
 Le bail mobilité est signé par l'occupant éligible. Une prise en charge du loyer par l'employeur est possible. Ménage et assurance habitation non compris.
 
@@ -73,7 +73,7 @@ Une mission temporaire ne se résume pas aux heures de travail. Il faut aussi s'
 
 Les Piafs des Collines proposent un appartement entier de 77 m² à Nice Bellet : deux chambres, deux salles d'eau, une cuisine équipée et deux terrasses face à la Baie des Anges. Fibre, climatisation, linge de maison et parking privé sont prévus.
 
-3 650 €/mois charges comprises, pour 1 à 10 mois. Ménage et assurance habitation non compris.
+2 650 €/mois charges comprises, pour 1 à 10 mois. Ménage et assurance habitation non compris.
 
 Le bail mobilité est signé par l'occupant éligible ; une prise en charge du loyer par son employeur est possible.
 

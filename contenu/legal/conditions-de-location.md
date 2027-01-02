@@ -23,7 +23,7 @@ Votre employeur, une agence de relocation ou une production peut payer à votre 
 
 ## Le prix
 
-Le prix est de 3 650 € par mois, charges comprises, pour toutes les durées de 1 à 10 mois : loyer de 3 475 € et forfait de charges de 175 € (eau, électricité, climatisation, fibre, parking, piscine partagée). Le linge de lit et de toilette est fourni avec rechange. Pour un bail de 10 mois, le loyer du dernier mois est offert, par une clause séparée du bail. Cette remise est accordée une seule fois par bail et ne modifie pas le loyer du bail. Le montant qui vous engage est celui écrit dans le bail.
+Le prix est de 2 650 € par mois, charges comprises, pour toutes les durées de 1 à 10 mois : loyer de 2 475 € et forfait de charges de 175 € (eau, électricité, climatisation, fibre, parking, piscine partagée). Le linge de lit et de toilette est fourni avec rechange. Pour un bail de 10 mois, le loyer du dernier mois est offert, par une clause séparée du bail. Cette remise est accordée une seule fois par bail et ne modifie pas le loyer du bail. Le montant qui vous engage est celui écrit dans le bail.
 
 ## 1. Votre demande
 

@@ -245,8 +245,8 @@ def page2():
       <section><h2>Contrat</h2>{liste(CONTRAT)}</section>
     </div>
     <div class="budget" style="margin-top:7mm">
-      <div><h2>Budget</h2><p class="prix">3 650 €<small> / mois</small></p><p class="cc">Charges comprises</p>
-        <p class="detail"><span>Loyer 3 475 €</span><span>+ forfait de charges 175 €</span></p></div>
+      <div><h2>Budget</h2><p class="prix">2 650 €<small> / mois</small></p><p class="cc">Charges comprises</p>
+        <p class="detail"><span>Loyer 2 475 €</span><span>+ forfait de charges 175 €</span></p></div>
       <div><h2>Compris dans le prix mensuel</h2><ul class="tuiles">{tuiles}</ul>
         <p class="plus"><b>Aussi compris :</b> linge de maison avec rechange.<br><b>Non compris :</b> ménage et assurance habitation.</p></div>
     </div>
@@ -260,7 +260,7 @@ def page2():
       <a href="https://lespiafsdescollines.com/">{ic("maison")}lespiafsdescollines.com</a>
     </div>
   </div>
-  <footer class="pied">Sous réserve de disponibilités et de dossier accepté. Surface exacte : 77,51 m². DPE C · Climat A. Location meublée en bail mobilité (loi n° 89-462 du 6 juillet 1989, titre I<sup>er</sup> ter).</footer>
+  <footer class="pied">Sous réserve de disponibilités et de dossier accepté. Surface exacte : 77,51 m². DPE B · Climat A. Location meublée en bail mobilité (loi n° 89-462 du 6 juillet 1989, titre I<sup>er</sup> ter).</footer>
 </div>"""
 
 def page_unique():
@@ -279,8 +279,8 @@ def page_unique():
     <div class="cols">
       <div><section class="vivre"><h2>Pour vivre, pas seulement pour dormir</h2>{liste(VIVRE)}</section>
         <section style="margin-top:4.4mm"><h2>Configuration</h2>{liste(CONFIG)}</section></div>
-      <div><section class="budget"><h2>Budget</h2><p class="prix">3 650 €<small> / mois</small></p><p class="cc">Charges comprises</p>
-        <p class="detail"><span>Loyer 3 475 € + forfait de charges 175 €</span></p>
+      <div><section class="budget"><h2>Budget</h2><p class="prix">2 650 €<small> / mois</small></p><p class="cc">Charges comprises</p>
+        <p class="detail"><span>Loyer 2 475 € + forfait de charges 175 €</span></p>
         <ul class="tuiles">{tuiles}</ul>
         <p class="plus"><b>Aussi compris :</b> linge de maison avec rechange<br><b>Non compris :</b> ménage et assurance habitation</p></section>
         <section style="margin-top:4.4mm"><h2>Contrat</h2>{liste(CONTRAT)}</section></div>
@@ -293,7 +293,7 @@ def page_unique():
       <a href="https://lespiafsdescollines.com/">{ic("maison")}lespiafsdescollines.com</a>
     </div>
   </div>
-  <footer class="pied">Sous réserve de disponibilités et de dossier accepté. Nombre d'occupants confirmé pour chaque demande, avant le bail. Surface exacte : 77,51 m². DPE C · Climat A. Location meublée en bail mobilité (loi n° 89-462 du 6 juillet 1989, titre I<sup>er</sup> ter).</footer>
+  <footer class="pied">Sous réserve de disponibilités et de dossier accepté. Nombre d'occupants confirmé pour chaque demande, avant le bail. Surface exacte : 77,51 m². DPE B · Climat A. Location meublée en bail mobilité (loi n° 89-462 du 6 juillet 1989, titre I<sup>er</sup> ter).</footer>
 </div>"""
 
 def page_resserree():
@@ -313,8 +313,8 @@ def page_resserree():
     <div class="reperes">{reperes}</div>
     <div class="duo">
       <figure><img src="img/sejour-terrasse.jpg" alt="Le séjour, le canapé et la table, ouverts sur la terrasse"><figcaption>Le séjour, ouvert sur la terrasse et la mer</figcaption></figure>
-      <section class="budget"><h2>Budget</h2><p class="prix">3 650 €<small> / mois</small></p><p class="cc">Charges comprises</p>
-        <p class="detail"><span>Loyer 3 475 € + forfait de charges 175 €</span></p>
+      <section class="budget"><h2>Budget</h2><p class="prix">2 650 €<small> / mois</small></p><p class="cc">Charges comprises</p>
+        <p class="detail"><span>Loyer 2 475 € + forfait de charges 175 €</span></p>
         <ul class="tuiles">{tuiles}</ul>
         <p class="plus"><b>Non compris :</b> ménage et assurance habitation</p></section>
     </div>
@@ -331,7 +331,7 @@ def page_resserree():
     </div>
     <div class="qr"><img src="img/qr-site.svg" alt="QR code vers lespiafsdescollines.com">lespiafsdescollines.com</div>
   </div>
-  <footer class="pied">Sous réserve de disponibilités et de dossier accepté. Nombre d'occupants confirmé pour chaque demande, avant le bail. Surface exacte : 77,51 m². DPE C · Climat A. Location meublée en bail mobilité (loi n° 89-462 du 6 juillet 1989, titre I<sup>er</sup> ter).<br>*Débit mesuré ponctuellement en Wi-Fi, variable selon les conditions d'utilisation.</footer>
+  <footer class="pied">Sous réserve de disponibilités et de dossier accepté. Nombre d'occupants confirmé pour chaque demande, avant le bail. Surface exacte : 77,51 m². DPE B · Climat A. Location meublée en bail mobilité (loi n° 89-462 du 6 juillet 1989, titre I<sup>er</sup> ter).<br>*Débit mesuré ponctuellement en Wi-Fi, variable selon les conditions d'utilisation.</footer>
 </div>"""
 
 if __name__ == "__main__":

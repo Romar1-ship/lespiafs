@@ -26,7 +26,7 @@ AQUARELLE = None
 OFFRE_10E_MOIS = True
 # Formulation de Themis, 26/11/2026 (art. 25-15 et 25-17 de la loi 89-462, art. 18, L121-3 c. conso.)
 OFFRE_TITRE = "Bail de 10 mois mené à son terme : le 10e loyer est offert"
-OFFRE_TEXTE = "Si vous réglez les 9 premiers loyers de 3 475 € et restez jusqu'au terme du bail de 10 mois, le loyer du 10e mois (3 475 €) est offert, une seule fois. Le loyer reste de 3 475 € par mois sur toute la durée, le forfait de charges de 175 € reste dû chaque mois, le 10e compris, et un départ avant le terme ne donne pas droit à cette remise."
+OFFRE_TEXTE = "Si vous réglez les 9 premiers loyers de 2 475 € et restez jusqu'au terme du bail de 10 mois, le loyer du 10e mois (2 475 €) est offert, une seule fois. Le loyer reste de 2 475 € par mois sur toute la durée, le forfait de charges de 175 € reste dû chaque mois, le 10e compris, et un départ avant le terme ne donne pas droit à cette remise."
 
 ALT = {n: a for n, a, _ in b.GALERIE}
 
@@ -54,7 +54,7 @@ FAQ = [
     ("Pour quelle durée ?", "De 1 à 10 mois. Le bail mobilité n'est ni renouvelable ni reconductible. Sa durée peut être modifiée une fois par avenant, sans dépasser 10 mois au total."),
     ("Mon employeur peut-il payer ?", "Oui. Le bail reste signé par la personne logée. Une lettre de prise en charge permet d'organiser le paiement par l'employeur. La quittance est au nom du locataire et mentionne le payeur."),
     ("Faut-il un dépôt de garantie ?", "Non. Le bail mobilité interdit le dépôt de garantie. Une caution peut toutefois être demandée : les garanties sont examinées avec le dossier."),
-    ("Qu'est-ce qui reste à ma charge ?", "Le ménage et l'assurance habitation ne sont pas compris. Le prix mensuel de 3 650 € comprend le loyer et le forfait de charges annoncé."),
+    ("Qu'est-ce qui reste à ma charge ?", "Le ménage et l'assurance habitation ne sont pas compris. Le prix mensuel de 2 650 € comprend le loyer et le forfait de charges annoncé."),
     ("Puis-je partir avant la fin ?", "Oui. Vous pouvez quitter le logement à tout moment en donnant congé au bailleur avec un préavis d'un mois, par lettre recommandée avec avis de réception, par acte de commissaire de justice ou par remise en main propre contre récépissé. Le loyer et le forfait de charges restent dus jusqu'à la fin du préavis. Aucune indemnité de départ n'est demandée. Seule la remise du 10e loyer, réservée aux baux menés jusqu'à leur terme de 10 mois, n'est pas accordée."),
     ("Comment se passe l'arrivée ?", "La remise des clés et l'état des lieux sont organisés avec le bailleur."),
     ("La piscine est-elle privée ?", "Non. Elle est partagée, avec des horaires d'accès."),
@@ -69,7 +69,7 @@ FICHE = [
                              ("Capacité", "Jusqu'à 4 personnes : couple, colocation ou famille avec deux enfants"),
                              ("Salles d'eau", "2, dont 1 privative avec douche à l'italienne"), ("WC", "2, dont 1 indépendant"),
                              ("Situation", "1er étage d'une villa, logement traversant"), ("Vue", "Baie des Anges")]),
-    ("Énergie et confort", "energie", [("DPE", "C en énergie, A en climat"), ("Chauffage et climatisation", "Climatisation réversible"), ("Internet", "Fibre · Wi-Fi 540 Mb/s mesurés*")]),
+    ("Énergie et confort", "energie", [("DPE", "B en énergie, A en climat"), ("Chauffage et climatisation", "Climatisation réversible"), ("Internet", "Fibre · Wi-Fi 540 Mb/s mesurés*")]),
     ("Équipements", "equipement", [("Cuisine", "Plaque à induction, four, micro-ondes, lave-vaisselle, réfrigérateur-congélateur"),
                                     ("Linge", "Lave-linge, sèche-linge, linge de lit et de toilette fourni avec rechange"),
                                     ("Travail", "Poste de travail dans la seconde chambre"),
@@ -181,7 +181,7 @@ REPERES_ACCES = [("bus", "Le bus 60 passe à 50 mètres de la villa"), ("tram", 
 # Entrée employeur (retour de Brain validé par Géraldine, 26/11/2026) : espace, équipement, budget identifié, prise en charge.
 EMPLOYEUR = [("plan", "Un appartement entier de 77 m², deux chambres, deux salles d'eau"),
              ("equipement", "Cuisine équipée, fibre, poste de travail, linge fourni"),
-             ("facture", "Un budget identifié : 3 650 € par mois charges comprises, de 1 à 10 mois"),
+             ("facture", "Un budget identifié : 2 650 € par mois charges comprises, de 1 à 10 mois"),
              ("societe", "Prise en charge du loyer par l'employeur possible, bail au nom de l'occupant éligible")]
 
 def plan_nice():
@@ -237,9 +237,9 @@ def corps():
     offre = f"""<aside class="v2-offre">
       <p class="v2-offre-sur">Bail de 10 mois mené à son terme :</p>
       <p class="v2-offre-titre">le 10<sup>e</sup> loyer est offert</p>
-      <p class="v2-offre-cle">Si vous réglez les 9 premiers loyers de 3 475 € et restez jusqu'au terme du bail de 10 mois, le loyer du 10<sup>e</sup> mois (3 475 €) est offert, une seule fois.</p>
+      <p class="v2-offre-cle">Si vous réglez les 9 premiers loyers de 2 475 € et restez jusqu'au terme du bail de 10 mois, le loyer du 10<sup>e</sup> mois (2 475 €) est offert, une seule fois.</p>
       <ul class="v2-offre-conditions">
-        <li>Le loyer reste de 3 475 € par mois sur toute la durée</li>
+        <li>Le loyer reste de 2 475 € par mois sur toute la durée</li>
         <li>Le forfait de charges de 175 € reste dû chaque mois, le 10<sup>e</sup> compris</li>
         <li>Un départ avant le terme ne donne pas droit à cette remise</li>
       </ul></aside>""" if OFFRE_10E_MOIS else ""
@@ -261,7 +261,7 @@ def corps():
       <p>Nice Bellet · De 1 à 10 mois</p>
     </div>
     <div class="v2-hero-action">
-      <p class="v2-prix">3 650 €/mois <span>Charges comprises</span></p>
+      <p class="v2-prix">2 650 €/mois <span>Charges comprises</span></p>
       <p class="v2-actions"><a class="bouton blanc" href="#demande">Vérifier mes dates</a></p>
       <p class="v2-micro">Prise en charge employeur possible</p>
     </div>
@@ -319,9 +319,9 @@ def corps():
 <div class="store" aria-hidden="true"></div>
 <section class="v2-bleu" id="prix"><div class="v2-l">
   <h2 class="v2-t"><span class="v2-ligne">Un budget clair,</span><span class="v2-ligne">avant de faire vos valises.</span></h2>
-  <p class="v2-montant">3 650 €<small>/ mois</small></p>
+  <p class="v2-montant">2 650 €<small>/ mois</small></p>
   <p class="v2-sous-prix">Charges comprises · De 1 à 10 mois</p>
-  <p class="v2-detail-prix"><span>Loyer 3 475 €</span><span>+ forfait de charges 175 €</span></p>
+  <p class="v2-detail-prix"><span>Loyer 2 475 €</span><span>+ forfait de charges 175 €</span></p>
   <div class="v2-budget">
     <div class="v2-budget-col"><h3>Ce qui est inclus</h3><ul class="v2-tuiles">{tuiles(INCLUS)}</ul></div>
     <div class="v2-budget-col v2-budget-charge"><h3>Ce qui n'est pas inclus, à votre charge</h3><ul class="v2-tuiles">{tuiles(NON_INCLUS)}</ul></div>
@@ -429,9 +429,9 @@ def logement_ld():
                 "address": {"@type": "PostalAddress", "addressLocality": "Nice", "addressRegion": "Provence-Alpes-Côte d'Azur", "addressCountry": "FR"},
                 "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": e, "value": True} for e in EQUIPEMENTS]}
     offre = {"@context": "https://schema.org", "@type": "Offer", "name": "Bail mobilité de 1 à 10 mois",
-             "description": "3 650 € par mois charges comprises : loyer de 3 475 € et forfait de charges de 175 €. Ménage et assurance habitation non compris.",
-             "price": 3650, "priceCurrency": "EUR", "url": b.BASE + "/",
-             "priceSpecification": {"@type": "UnitPriceSpecification", "price": 3650, "priceCurrency": "EUR", "unitCode": "MON"},
+             "description": "2 650 € par mois charges comprises : loyer de 2 475 € et forfait de charges de 175 €. Ménage et assurance habitation non compris.",
+             "price": 2650, "priceCurrency": "EUR", "url": b.BASE + "/",
+             "priceSpecification": {"@type": "UnitPriceSpecification", "price": 2650, "priceCurrency": "EUR", "unitCode": "MON"},
              "seller": {"@type": "Organization", "name": "Les Piafs des Collines", "url": b.BASE + "/", "email": "contact@lespiafsdescollines.com"},
              "itemOffered": logement}
     return [offre]
@@ -441,10 +441,10 @@ def llms_txt():
     guides = b.lire_guides(b.GUIDES)
     recits = b.lire_carnet(b.CARNET)
     lignes = ["# Les Piafs des Collines", "",
-              "> Appartement meublé de 77 m² à Nice, sur la colline de Bellet, face à la Baie des Anges, loué en bail mobilité de 1 à 10 mois à 3 650 € par mois charges comprises.", "",
+              "> Appartement meublé de 77 m² à Nice, sur la colline de Bellet, face à la Baie des Anges, loué en bail mobilité de 1 à 10 mois à 2 650 € par mois charges comprises.", "",
               "- Surface : 77,51 m² au premier étage d'une villa, 2 chambres, 2 salles d'eau, 2 terrasses vue mer, jusqu'à 4 personnes.",
               "- Équipements : " + ", ".join(e if i == 0 else e[0].lower() + e[1:] for i, e in enumerate(EQUIPEMENTS)) + " (selon horaires).",
-              "- Prix : 3 650 € par mois charges comprises (loyer 3 475 €, forfait de charges 175 €). Ménage et assurance habitation non compris.",
+              "- Prix : 2 650 € par mois charges comprises (loyer 2 475 €, forfait de charges 175 €). Ménage et assurance habitation non compris.",
               "- Contrat : bail mobilité de 1 à 10 mois, signé par l'occupant éligible (mission temporaire, mutation, formation, études). Prise en charge du loyer par l'employeur possible.",
               "- Sous réserve de disponibilités et de dossier accepté.",
               "- Contact : contact@lespiafsdescollines.com", "",
@@ -464,7 +464,7 @@ def llms_txt():
 def generer():
     prof = CHEMIN.count("/")
     tete = b.tete("Bail mobilité à Nice : 77 m² vue mer | Les Piafs des Collines",
-                  "À Nice Bellet, appartement meublé de 77 m², 2 chambres, terrasses vue mer et parking. Bail mobilité de 1 à 10 mois. 3 650 €/mois charges comprises.",
+                  "À Nice Bellet, appartement meublé de 77 m², 2 chambres, terrasses vue mer et parking. Bail mobilité de 1 à 10 mois. 2 650 €/mois charges comprises.",
                   prof, CHEMIN, logement_ld(), image="hero-baie")
     # La feuille v2 après la feuille commune.
     tete = tete.replace('href="{R}assets/style.css">', 'href="{R}assets/style.css">\n<link rel="stylesheet" href="{R}assets/v2.css">')

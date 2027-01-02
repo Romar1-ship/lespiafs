@@ -19,9 +19,9 @@ For the Les Piafs des Collines apartment, per month, charges included:
 
 | Length | Price per month |
 |---|---|
-| 1 to 10 months | €3,650 |
+| 1 to 10 months | €2,650 |
 
-The price is the same for every length: rent of €3,475 plus a flat service-charge fee of €175, linens included. On a 10-month lease, the last month's rent is free. This concession applies once per lease and does not change the lease rent.
+The price is the same for every length: rent of €2,475 plus a flat service-charge fee of €175, linens included. On a 10-month lease, the last month's rent is free. This concession applies once per lease and does not change the lease rent.
 
 For a purchasing department, this means a single expense line per month. No subscription to open, no energy bill to re-invoice.
 

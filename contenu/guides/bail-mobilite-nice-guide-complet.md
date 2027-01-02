@@ -90,9 +90,9 @@ Pour l'appartement des Piafs des Collines, par mois, charges comprises :
 
 | Durée | Prix par mois |
 |---|---|
-| 1 à 10 mois | 3 650 € |
+| 1 à 10 mois | 2 650 € |
 
-Le prix est le même pour toutes les durées : loyer de 3 475 € et forfait de charges de 175 €, linge inclus. Pour un bail de 10 mois, le dernier mois de loyer est offert. Cette remise est accordée une seule fois, par bail, et ne modifie pas le loyer du bail.
+Le prix est le même pour toutes les durées : loyer de 2 475 € et forfait de charges de 175 €, linge inclus. Pour un bail de 10 mois, le dernier mois de loyer est offert. Cette remise est accordée une seule fois, par bail, et ne modifie pas le loyer du bail.
 
 ## Comment résilier un bail mobilité ?
 
@@ -110,7 +110,7 @@ Le logement loué en bail mobilité aux Piafs des Collines :
 - une cuisine à îlot avec induction, four, micro-ondes, lave-vaisselle et réfrigérateur-congélateur ;
 - une véranda buanderie de 4,95 m² avec lave-linge et sèche-linge ;
 - un parking fermé ;
-- pompe à chaleur et climatisation réversible, DPE C en énergie et A en climat.
+- pompe à chaleur et climatisation réversible, DPE B en énergie et A en climat.
 
 L'état des lieux d'entrée et l'inventaire du mobilier sont établis contradictoirement avec vous à l'entrée dans les lieux.
 

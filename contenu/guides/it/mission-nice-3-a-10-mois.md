@@ -19,9 +19,9 @@ Per l'appartamento di Les Piafs des Collines, al mese, spese comprese:
 
 | Durata | Prezzo al mese |
 |---|---|
-| 1-10 mesi | 3.650 € |
+| 1-10 mesi | 2.650 € |
 
-Il prezzo è lo stesso per tutte le durate: canone di 3.475 € e forfait spese di 175 €, biancheria compresa. Per un contratto di 10 mesi, l'ultimo mese di canone è offerto. Lo sconto è concesso una sola volta per contratto e non modifica il canone del contratto.
+Il prezzo è lo stesso per tutte le durate: canone di 2.475 € e forfait spese di 175 €, biancheria compresa. Per un contratto di 10 mesi, l'ultimo mese di canone è offerto. Lo sconto è concesso una sola volta per contratto e non modifica il canone del contratto.
 
 Per un ufficio acquisti, significa una sola voce di spesa al mese. Nessun abbonamento da attivare, nessuna bolletta energetica da rifatturare.
 

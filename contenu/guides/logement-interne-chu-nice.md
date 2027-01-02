@@ -49,11 +49,11 @@ Le prix, par mois, charges comprises :
 
 | Durée | Prix par mois |
 |---|---|
-| 1 à 10 mois | 3 650 € |
+| 1 à 10 mois | 2 650 € |
 
-Le prix est le même pour toutes les durées : loyer de 3 475 € et forfait de charges de 175 €, linge inclus. Pour un bail de 10 mois, le dernier mois de loyer est offert. Cette remise est accordée une seule fois, par bail, et ne modifie pas le loyer du bail.
+Le prix est le même pour toutes les durées : loyer de 2 475 € et forfait de charges de 175 €, linge inclus. Pour un bail de 10 mois, le dernier mois de loyer est offert. Cette remise est accordée une seule fois, par bail, et ne modifie pas le loyer du bail.
 
-Pour un semestre de 6 mois, le mois est à 3 650 €. Le loyer peut être pris en charge par votre établissement ou votre employeur, avec une lettre de prise en charge. Ce que comprend ce prix est détaillé dans [le guide complet](/guides/bail-mobilite-nice-guide-complet).
+Pour un semestre de 6 mois, le mois est à 2 650 €. Le loyer peut être pris en charge par votre établissement ou votre employeur, avec une lettre de prise en charge. Ce que comprend ce prix est détaillé dans [le guide complet](/guides/bail-mobilite-nice-guide-complet).
 
 ## À quoi ressemble l'appartement ?
 
